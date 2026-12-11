@@ -181,39 +181,86 @@ setInterval(() => {
   document.querySelector('#face').textContent = faces[faceIndex]
 }, 5000)
 
-// A uniform 18px lattice, with some dots pulsing or turning into a diagonal.
+// A uniform 18px lattice. Each dot breathes once per beat. Diagonals
+// shrink to a point, then grow in the opposite direction on each beat.
 const dots = document.querySelector('.dots')
-function drawDots() {
-  const width = dots.clientWidth, height = dots.clientHeight
-  const field = document.createElement('canvas')
-  const scale = Math.min(2, devicePixelRatio || 1)
-  field.width = Math.ceil(width * scale)
-  field.height = Math.ceil(height * scale)
-  field.style.width = width+'px'
-  field.style.height = height+'px'
-  const ctx = field.getContext('2d')
-  ctx.scale(scale,scale)
-  ctx.fillStyle='#a3d3de'
-  const fragment = document.createDocumentFragment()
-  fragment.append(field)
-  for(let y=9; y<height; y+=18) for(let x=9; x<width; x+=18) {
-    // Fixed per-coordinate pattern so resizing never scatters the grid.
+const beatMs = 2000
+const spacing = 18
+const tileWidth = 32 * spacing
+const tileHeight = 24 * spacing
+const field = document.createElement('canvas')
+const tile = document.createElement('canvas')
+const ctx = field.getContext('2d')
+const ink = tile.getContext('2d')
+dots.append(field)
+
+const points = []
+for (let y=9; y<tileHeight; y+=spacing) {
+  for (let x=9; x<tileWidth; x+=spacing) {
     const v=Math.sin(x*12.9898+y*78.233)*43758.5453
     const n=v-Math.floor(v)
-    if (n<.055) {
-      const point=document.createElement('i')
-      point.style.cssText='left:'+x+'px;top:'+y+'px;--period:'+(8+n*130)+'s;--offset:'+(-n*600)+'s;--tilt:'+(n<.014?-45:45)+'deg;--stretch:'+(n<.028?4.4:1)
-      fragment.append(point)
+    points.push({x, y, phase: (n*173 % 2)*Math.PI, diagonal:n<.028, bright:n<.055})
+  }
+}
+
+// Paint one small tile and repeat it, keeping animation cost low on large screens.
+function paintGrid(ms) {
+  ink.clearRect(0,0,tileWidth,tileHeight)
+  const time = Math.PI * (ms % (2*beatMs)) / beatMs
+  for (const {x,y,phase,diagonal,bright} of points) {
+    const wave = Math.cos(time+phase)
+    const size = wave*wave
+    ink.globalAlpha = bright ? .31+.46*size : .24+.12*size
+    ink.beginPath()
+    if (diagonal) {
+      const reach = 2.25*size
+      const slope = Math.sign(wave)*reach
+      ink.moveTo(x-reach,y+slope)
+      ink.lineTo(x+reach,y-slope)
+      ink.stroke()
     } else {
-      ctx.globalAlpha=.27
-      ctx.beginPath()
-      ctx.arc(x,y,1,0,Math.PI*2)
-      ctx.fill()
+      ink.arc(x,y,.46+.54*size,0,Math.PI*2)
+      ink.fill()
     }
   }
-  dots.replaceChildren(fragment)
+  ctx.clearRect(0,0,field.width,field.height)
+  for (let y=0;y<field.height;y+=tile.height) {
+    for (let x=0;x<field.width;x+=tile.width) ctx.drawImage(tile,x,y)
+  }
 }
-new ResizeObserver(drawDots).observe(dots)
+
+function resizeGrid() {
+  const scale=Math.min(2,devicePixelRatio || 1)
+  const width=dots.clientWidth, height=dots.clientHeight
+  field.width=Math.ceil(width*scale)
+  field.height=Math.ceil(height*scale)
+  field.style.width=width+'px'
+  field.style.height=height+'px'
+  tile.width=Math.round(tileWidth*scale)
+  tile.height=Math.round(tileHeight*scale)
+  ink.scale(tile.width/tileWidth,tile.height/tileHeight)
+  ink.fillStyle=ink.strokeStyle='#a3d3de'
+  ink.lineWidth=1.45
+  ink.lineCap='round'
+  paintGrid(motion.matches ? 0 : performance.now())
+}
+let frameId, lastPaint=-Infinity
+function animateGrid(ms) {
+  if (ms-lastPaint>=1000/30-1) {
+    paintGrid(ms)
+    lastPaint=ms
+  }
+  frameId=requestAnimationFrame(animateGrid)
+}
+function startGrid() {
+  cancelAnimationFrame(frameId)
+  resizeGrid()
+  if (!motion.matches && !document.hidden) frameId=requestAnimationFrame(animateGrid)
+}
+new ResizeObserver(resizeGrid).observe(dots)
+motion.addEventListener('change',startGrid)
+document.addEventListener('visibilitychange',startGrid)
+startGrid()
 
 // The ring and the four archive covers remain static.
 document.querySelectorAll('#art, summary canvas').forEach((el,index)=>{
