@@ -1,42 +1,222 @@
-const root=document.documentElement
-const toggle=document.querySelector('#lang')
-const links=[...document.querySelectorAll('nav a')]
-const panels=links.map(link=>document.querySelector(link.hash))
-const header=document.querySelector('header')
-function current(){
- const edge=header.offsetHeight+innerHeight*.25
- return panels.filter(p=>p.getBoundingClientRect().top<=edge).pop()||panels[0]
+const root = document.documentElement
+const screens = [...document.querySelectorAll('.screen')]
+const links = [...document.querySelectorAll('nav a')]
+const cue = document.querySelector('.cue')
+const toggle = document.querySelector('#lang')
+const motion = matchMedia('(prefers-reduced-motion: reduce)')
+const findPage = hash => links.findIndex(link => link.hash === hash)
+let active = Math.max(0, findPage(location.hash))
+let changing = false
+let pending = null
+let touch = null
+
+function language(en) {
+  root.lang = en ? 'en' : 'pt-BR'
+  toggle.setAttribute('aria-checked', String(en))
+  toggle.setAttribute('aria-label', en ? 'Language: English' : 'Idioma: inglês')
+  document.querySelector('meta[name=description]').content = en
+    ? 'N.O.V.A. — Independent research into perception, memory and technology.'
+    : 'N.O.V.A. — Pesquisa independente sobre percepção, memória e tecnologia.'
 }
-const cue=document.querySelector('.cue')
-function highlight(){
- const active=current()
- const next=panels[panels.indexOf(active)+1]
- cue.hidden=!next
- if(next && cue.hash!=='#'+next.id) cue.href='#'+next.id
- for(const link of links){
-  if(link.hash==='#'+active.id) link.setAttribute('aria-current','location')
-  else link.removeAttribute('aria-current')
- }
+try { language(localStorage.getItem('nova-lang') === 'en') } catch { language(false) }
+toggle.onclick = () => {
+  language(root.lang !== 'en')
+  try { localStorage.setItem('nova-lang', root.lang) } catch {}
 }
-function language(en){
- root.lang=en?'en':'pt-BR'
- toggle.setAttribute('aria-checked',String(en))
- toggle.setAttribute('aria-label',en?'Language: English':'Idioma: inglês')
- document.querySelector('meta[name=description]').content=en?'N.O.V.A. — Independent research into perception, memory and technology.':'N.O.V.A. — Pesquisa independente sobre percepção, memória e tecnologia.'
+
+function displayPage() {
+  screens.forEach((screen, i) => {
+    screen.hidden = i !== active
+    if (i === active) links[i].setAttribute('aria-current', 'page')
+    else links[i].removeAttribute('aria-current')
+  })
+  cue.hidden = active === screens.length - 1
+  if (!cue.hidden) cue.href = links[active + 1].hash
+  document.title = links[active].innerText + ' · N.O.V.A.'
 }
-try{language(localStorage.getItem('nova-lang')==='en')}catch{language(false)}
-toggle.onclick=()=>{
- const anchor=current(),top=anchor.getBoundingClientRect().top
- language(root.lang!=='en')
- scrollBy({top:anchor.getBoundingClientRect().top-top,behavior:'instant'})
- try{localStorage.setItem('nova-lang',root.lang)}catch{}
- highlight()
+root.classList.add('ready')
+displayPage()
+toggle.addEventListener('click', displayPage)
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+
+// Finish the exit before exposing the next panel. A long panel scrolls natively.
+async function show(index, mode = 'replace', fromEnd = false) {
+  if (index < 0 || index >= screens.length) return
+  if (changing) {
+    if (mode !== 'replace') pending = [index, mode, fromEnd]
+    return
+  }
+  const old = screens[active]
+  if (index === active) {
+    old.scrollTo({top:0,behavior:motion.matches ? 'instant' : 'smooth'})
+    return
+  }
+  changing = true
+  touch = null
+  const dir = Math.sign(index - active)
+  const animate = !motion.matches && typeof old.animate === 'function'
+  const focusPanel = old.contains(document.activeElement) || document.activeElement === cue
+  const next = screens[index]
+  if (animate) {
+    await old.animate([
+      {opacity:1,transform:'translateY(0)'},
+      {opacity:0,transform:'translateY(' + (-dir * 18) + 'px)'}
+    ], {duration:220,easing:'ease-in',fill:'forwards'}).finished.catch(()=>{})
+    old.getAnimations().forEach(a => a.cancel())
+  }
+  active = index
+  displayPage()
+  if (mode !== 'history') {
+    history[mode + 'State'](null, '', links[active].hash)
+  }
+  next.scrollTop = fromEnd ? next.scrollHeight : 0
+  if (focusPanel) next.focus({preventScroll:true})
+  if (animate) {
+    const blocks = [...next.querySelectorAll(':scope > :is(main,section) > *, :scope > footer')]
+    const visible = blocks.filter(el=>{
+      const rect=el.getBoundingClientRect()
+      return rect.bottom > 0 && rect.top < innerHeight
+    })
+    await Promise.all(visible.map((el,i) => el.animate([
+      {opacity:0,translate:'0 '+(dir*24)+'px'},
+      {opacity:1,translate:'0 0'}
+    ], {duration:470,delay:Math.min(i,3)*64,easing:'cubic-bezier(.2,.72,.2,1)',fill:'backwards'}).finished.catch(()=>{})))
+  }
+  changing = false
+  if (pending) {
+    const request=pending
+    pending=null
+    show(...request)
+  }
 }
-new ResizeObserver(()=>root.style.setProperty('--top',header.offsetHeight+'px')).observe(header)
-addEventListener('scroll',highlight,{passive:true})
-addEventListener('load',highlight)
-highlight()
-document.querySelectorAll('canvas').forEach((el,index)=>{
+
+document.addEventListener('click', event => {
+  if (event.defaultPrevented || event.button || event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return
+  const a = event.target.closest('a[href^="#"]')
+  if (!a) return
+  const index = findPage(a.hash)
+  if (index < 0) return
+  event.preventDefault()
+  show(index, 'push')
+})
+addEventListener('hashchange', () => show(Math.max(0,findPage(location.hash)), 'history'))
+function atEdge(panel, direction) {
+  return direction > 0 ? panel.scrollHeight - panel.clientHeight - panel.scrollTop <= 2 : panel.scrollTop <= 2
+}
+function step(direction) {
+  if (!changing) show(active + direction, 'replace', direction < 0)
+}
+
+// Treat trackpad momentum as part of the original gesture.
+let lastWheel = -Infinity, delta = 0, lastDirection = 0, consumed = false
+addEventListener('wheel', e => {
+  if (e.ctrlKey || e.metaKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return
+  const dir = Math.sign(e.deltaY)
+  const now = performance.now()
+  if (now - lastWheel > 160 || dir !== lastDirection) {
+    delta = 0
+    consumed = false
+  }
+  lastWheel = now
+  lastDirection = dir
+  if (changing || consumed) {
+    consumed = true
+    e.preventDefault()
+    return
+  }
+  const panel = screens[active]
+  const dy = e.deltaY * (e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? panel.clientHeight : 1)
+  if (!atEdge(panel, dir)) {
+    const remaining = dir > 0 ? panel.scrollHeight - panel.clientHeight - panel.scrollTop : panel.scrollTop
+    if (remaining <= Math.abs(dy) + 2) consumed = true
+    if (!panel.contains(e.target)) {
+      e.preventDefault()
+      panel.scrollTop += dy
+    }
+    return
+  }
+  e.preventDefault()
+  delta += Math.abs(dy)
+  if (delta >= 28) {
+    consumed = true
+    step(dir)
+  }
+}, {passive:false})
+
+addEventListener('touchstart', e => {
+  touch = null
+  if (changing || e.touches.length !== 1) return
+  const point = e.touches[0], panel = screens[active]
+  touch = {x:point.clientX,y:point.clientY,start:atEdge(panel,-1),end:atEdge(panel,1)}
+}, {passive:true})
+addEventListener('touchcancel', () => {touch=null}, {passive:true})
+addEventListener('touchend', e => {
+  if (!touch || e.touches.length || changing) return
+  const point = e.changedTouches[0], dy = touch.y - point.clientY
+  if (Math.abs(dy) > 48 && Math.abs(dy) > 1.3 * Math.abs(touch.x - point.clientX)
+      && (dy > 0 ? touch.end : touch.start)) step(Math.sign(dy))
+  touch=null
+}, {passive:true})
+
+addEventListener('keydown', e => {
+  if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.target.matches('input,textarea,select,[contenteditable]')) return
+  if (e.key === ' ' && e.target.closest('button,summary')) return
+  const panel=screens[active]
+  const dir = {ArrowDown:1,ArrowUp:-1,PageDown:1,PageUp:-1,' ':e.shiftKey?-1:1}[e.key]
+  if (!dir) return
+  e.preventDefault()
+  if (changing) return
+  if (atEdge(panel,dir)) {
+    if (!e.repeat) step(dir)
+  } else {
+    panel.scrollBy({top:dir*(e.key.startsWith('Arrow')?52:panel.clientHeight*.84),
+      behavior:motion.matches?'instant':'smooth'})
+  }
+})
+
+const faces = ['(˶ᵔ ᵕ ᵔ˶)','(｡•̀ᴗ-)✧','(づ｡◕‿‿◕｡)づ','( • ᴗ • )','(⌐■_■)','( ^‿^ )ノ','( •̀ᴗ•́ )و']
+let faceIndex = 0
+setInterval(() => {
+  faceIndex = (faceIndex+1) % faces.length
+  document.querySelector('#face').textContent = faces[faceIndex]
+}, 5000)
+
+// A uniform 18px lattice, with some dots pulsing or turning into a diagonal.
+const dots = document.querySelector('.dots')
+function drawDots() {
+  const width = dots.clientWidth, height = dots.clientHeight
+  const field = document.createElement('canvas')
+  const scale = Math.min(2, devicePixelRatio || 1)
+  field.width = Math.ceil(width * scale)
+  field.height = Math.ceil(height * scale)
+  field.style.width = width+'px'
+  field.style.height = height+'px'
+  const ctx = field.getContext('2d')
+  ctx.scale(scale,scale)
+  ctx.fillStyle='#a3d3de'
+  const fragment = document.createDocumentFragment()
+  fragment.append(field)
+  for(let y=9; y<height; y+=18) for(let x=9; x<width; x+=18) {
+    // Fixed per-coordinate pattern so resizing never scatters the grid.
+    const v=Math.sin(x*12.9898+y*78.233)*43758.5453
+    const n=v-Math.floor(v)
+    if (n<.055) {
+      const point=document.createElement('i')
+      point.style.cssText='left:'+x+'px;top:'+y+'px;--period:'+(8+n*130)+'s;--offset:'+(-n*600)+'s;--tilt:'+(n<.014?-45:45)+'deg;--stretch:'+(n<.028?4.4:1)
+      fragment.append(point)
+    } else {
+      ctx.globalAlpha=.27
+      ctx.beginPath()
+      ctx.arc(x,y,1,0,Math.PI*2)
+      ctx.fill()
+    }
+  }
+  dots.replaceChildren(fragment)
+}
+new ResizeObserver(drawDots).observe(dots)
+
+// The ring and the four archive covers remain static.
+document.querySelectorAll('#art, summary canvas').forEach((el,index)=>{
  const k=el.id==="art"?0:index+1
  const c=el.getContext('2d'),{sin,cos,PI}=Math
  c.translate(el.width/2,el.height/2)
@@ -45,61 +225,9 @@ document.querySelectorAll('canvas').forEach((el,index)=>{
  for(let j=0;j<160;j++)for(let i=0;i<480;i++){
  let u=i*PI/240,v=j*PI/80,r=330+98*cos(v+3*u)+41*sin(4*u+v)+25*sin(7*u-v),x=r*cos(u),y=.78*r*sin(u)+104*sin(v+3*u)+52*cos(3*u)
  if(k){x=i*1.8-430;y=70*sin(k*u+v*.55)+40*cos(u*2+v)+j*.46-37}
- c.globalAlpha=(k?.08:.19)+.31*(1+cos(v+u*2))*.5
+ c.globalAlpha=(k ? .08 : .19)+.31*(1+cos(v+u*2))*.5
  c.fillStyle=j%13?'#7cbac9':'#ffffff'
  c.fillRect(x,y,1.95,1.95)
  }
 })
 
-// A static field and a small number of independently animated stars.
-const sky=document.querySelector('.stars')
-const field=document.createElement('canvas')
-sky.append(field)
-let width=0,height=0
-function drawSky(){
- const w=sky.clientWidth,h=sky.clientHeight
- if(width===w && height>=h && height-h<230)return
- width=w;height=h+130
- const scale=Math.min(2,devicePixelRatio||1)
- field.width=w*scale
- field.height=height*scale
- field.style.height=height+'px'
- const ctx=field.getContext('2d')
- ctx.scale(scale,scale)
- ctx.fillStyle='#b6e4f0'
- sky.replaceChildren(field)
- let seed=47
- function rand(){seed=(seed*16807)%2147483647;return seed/2147483647}
- for(let y=8;y<height;y+=18)for(let x=8;x<w;x+=18){
-  const left=x+rand()*10-5,top=y+rand()*10-5
-  if(rand()<.028){
-   const star=document.createElement('i')
-   star.style.cssText='left:'+left+'px;top:'+top+'px;--period:'+(8+rand()*10)+'s;--offset:'+(-rand()*18)+'s'
-   sky.append(star)
-  }else{
-   ctx.globalAlpha=.09+rand()**4*.53
-   ctx.beginPath()
-   ctx.arc(left,top,.45+rand()*.53,0,Math.PI*2)
-   ctx.fill()
-  }
- }
-}
-drawSky()
-new ResizeObserver(drawSky).observe(sky)
-
-// Reveal content progressively in both scroll directions.
-if('IntersectionObserver' in window){
- const observer=new IntersectionObserver(entries=>{
-  for(const item of entries){
-   item.target.classList.toggle('waiting',!item.isIntersecting)
-  }
- },{rootMargin:'0px 0px -4% 0px'})
- for(const panel of panels){
-  const blocks=panel.querySelectorAll(':scope > :not(canvas,.grid),.grid > details')
-  blocks.forEach((block,i)=>{
-   block.style.setProperty('--delay',Math.min(i,3)*.095+'s')
-   block.classList.add('enter','waiting')
-   observer.observe(block)
-  })
- }
-}
