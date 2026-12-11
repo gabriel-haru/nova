@@ -57,9 +57,6 @@ section{padding:56px 0}
 
 html{--top:86px;scroll-padding-top:var(--top);scroll-snap-type:y proximity}
 html[lang=en] span[lang=pt-BR],html[lang=pt-BR] span[lang=en]{display:none}
-.stars,.stars:before,.stars:after{position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(circle,#91b9c144 .7px,transparent 1px) 0 0/18px 18px}
-.stars:before,.stars:after{content:"";background:radial-gradient(circle,#b5f2ff 0.6px,transparent 1.4px) 0 0/126px 90px;opacity:.48}
-.stars:after{background-size:198px 162px;background-position:18px 36px}
 header{position:sticky;top:0;background:#101113f7;z-index:10;min-height:76px;padding:12px 0;gap:12px;justify-content:space-between}
 nav{gap:clamp(12px,2vw,36px)}
 nav a:last-child{border:none;padding:10px 0;color:inherit}
@@ -73,11 +70,9 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--blue);color:var(--blue)}
 main,section{min-height:calc(100svh - var(--top));scroll-snap-align:start}
 main{padding:5vh 0 90px}
 #art{max-height:95%;object-fit:contain;pointer-events:none}
-.cue{position:absolute;bottom:22px;right:0;text-transform:uppercase;font:12px monospace;letter-spacing:.13em;color:var(--blue);text-align:right;padding:12px 32px 12px 0}
 .cue i{display:block;width:min(30vw,300px);height:1px;background:#799398;margin-top:8px}
 .cue i:after{content:"›››";display:block;font:20px monospace;position:absolute;right:-4px;bottom:2px;letter-spacing:0}
 section{padding:clamp(48px,9vh,118px) 0}
-section>p{background:#101113a6}
 section h2{font-size:clamp(34px,5vw,80px);text-wrap:balance}
 #contato strong{color:var(--blue)}
 summary:after{float:none;display:block;margin-top:15px;font:14px monospace;content:"+ Ler registro"}
@@ -105,15 +100,39 @@ main b{font-size:clamp(24px,6.6vw,34px)}
 main p{font-size:15px;margin-top:14px}
 .actions{margin-top:20px;gap:14px;flex-wrap:wrap}
 .actions .btn{padding:12px}
-.cue{bottom:10px}
 }
 @media(max-width:380px){nav{display:grid;grid-template-columns:repeat(3,1fr)}html{--top:148px}.actions{font-size:13px}}
 @media(prefers-reduced-motion:no-preference){
 #lang i:before{transition:transform .2s}
-@keyframes blink{from{opacity:.08}to{opacity:.95}}
-.stars:before{animation:blink 3s ease-in-out infinite alternate}
-.stars:after{animation:blink 2.2s ease-in-out infinite alternate-reverse}
 @keyframes slide{from{transform:translateX(-6px);opacity:.3}to{transform:translateX(4px);opacity:1}}
 .cue i:after{animation:slide 1s ease-in-out infinite alternate}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-snap-type:none;scroll-behavior:auto}}
+.stars{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+.stars canvas{width:100%;height:100%}
+.stars i{position:absolute;width:1.4px;height:1.4px;background:#c1edf9;border-radius:2px;transform:rotate(-43deg);opacity:.45}
+#art{background:#101113;mask-image:radial-gradient(ellipse closest-side,#000 98%,transparent 111%)}
+summary canvas{background:#101113}
+main>:is(h1,b,p,.actions),section>:is(small,h2,h3,p,article,strong),footer,.cue{
+ background-color:rgba(16,17,19,.45);
+ -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
+ box-shadow:0 0 15px 7px rgba(16,17,19,.46)
+}
+.cue{position:fixed;z-index:5;right:5vw;bottom:max(18px,env(safe-area-inset-bottom));padding:12px 32px 12px 12px;text-transform:uppercase;font:12px monospace;letter-spacing:.13em;color:var(--blue);text-align:right;background-color:#101113bf}
+.cue i{width:clamp(120px,19vw,300px)}
+@media(max-width:1100px){
+ .cue{right:16px;bottom:max(6px,env(safe-area-inset-bottom));font-size:10px}
+ .cue i{width:125px}
+ section{padding-bottom:86px}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes starlight{
+  0%,100%{opacity:.16;transform:rotate(-43deg) scaleY(1)}
+  25%,62%{opacity:.76;transform:rotate(-43deg) scaleY(1)}
+  42%{opacity:.53;transform:rotate(-43deg) scaleY(5)}
+ }
+ .stars i{animation:starlight var(--period) ease-in-out var(--offset) infinite}
+ .enter{transition:opacity .5s ease var(--delay),translate .72s cubic-bezier(.2,.7,.2,1) var(--delay)}
+ .enter.waiting:not(:focus-within){opacity:0;translate:0 28px;transition:none}
+}
+@media print{.cue,.stars{display:none}.enter.waiting{opacity:1!important;translate:none!important}}
