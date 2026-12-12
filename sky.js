@@ -282,37 +282,78 @@ document.querySelectorAll('#art, summary canvas').forEach((el,index)=>{
 })
 
 
-// Insert only verified campaign URLs after publication on APOIA.se.
-const campaigns={observador:'',colaborador:'',pioneiro:''}
-const terms=document.querySelector('#terms')
-const readTerms=document.querySelector('#read-terms')
-const go=document.querySelector('#go')
-let destination=''
-function campaignURL(plan){
-  try{
-    const url=new URL(campaigns[plan])
-    return url.origin==='https://apoia.se' && url.pathname.length>1 && !url.username && !url.password ? url.href : ''
-  }catch{return ''}
+// APOIA.se uses one public campaign page for both monthly rewards.
+const monthly = 'https://apoia.se/projectnova'
+const campaigns = {
+  observador: 'https://apoia.se/projectnovaobservador',
+  colaborador: monthly,
+  pioneiro: monthly
 }
-if(Object.keys(campaigns).some(campaignURL))document.querySelector('#availability').hidden=true
-for(const btn of document.querySelectorAll('.open-terms')){
-  const card=btn.closest('article')
-  btn.addEventListener('click',()=>{
-    destination=campaignURL(card.dataset.plan)
-    document.querySelector('#selected').textContent=['h3','strong','small','p'].map(s=>card.querySelector(s).innerText).join(' · ')
-    readTerms.checked=false
-    go.disabled=true
-    document.querySelector('#closed').hidden=Boolean(destination)
+const observerEnd = Date.parse('2027-12-11T00:00:00-03:00')
+const terms = document.querySelector('#terms')
+const readTerms = document.querySelector('#read-terms')
+const go = document.querySelector('#go')
+const observerButton = document.querySelector('#open-observador')
+let selectedPlan = ''
+
+function campaignURL(plan) {
+  if (plan === 'observador' && Date.now() >= observerEnd) return ''
+  return Object.hasOwn(campaigns, plan) ? campaigns[plan] : ''
+}
+
+function resetTerms() {
+  selectedPlan = ''
+  readTerms.checked = false
+  go.disabled = true
+}
+function refreshSupport() {
+  const ended = !campaignURL('observador')
+  observerButton.hidden = ended
+  document.querySelector('#ended').hidden = !ended
+  if (ended && selectedPlan === 'observador' && terms.open) terms.close()
+}
+function checkTerms() {
+  refreshSupport()
+  go.disabled = !(terms.open && readTerms.checked && campaignURL(selectedPlan))
+}
+
+for (const btn of document.querySelectorAll('.open-terms')) {
+  const card = btn.closest('article')
+  btn.addEventListener('click', () => {
+    refreshSupport()
+    if (!campaignURL(card.dataset.plan)) return
+    resetTerms()
+    selectedPlan = card.dataset.plan
+    const name = card.querySelector('h3 [lang="pt-BR"]').textContent
+    const amount = card.querySelector('strong').innerText
+    const once = selectedPlan === 'observador'
+    const en = root.lang === 'en'
+    document.querySelector('#selected').textContent = ['h3','strong','small','p']
+      .map(s => card.querySelector(s).innerText).join(' · ')
+    const payment = once ? (en ? 'one time' : 'em pagamento único') : (en ? 'per month' : 'por mês')
+    document.querySelector('#next-step').textContent = en
+      ? `On APOIA.se, find “Recompensas” (Rewards) and select “${name}” (${amount} ${payment}). Check the amount and billing frequency before confirming.`
+      : `Na APOIA.se, vá até “Recompensas” e escolha “${name}” (${amount} ${payment}). Confira o valor e a frequência da cobrança antes de confirmar.`
     terms.showModal()
-    terms.scrollTop=0
+    terms.scrollTop = 0
   })
 }
-readTerms.onchange=()=>{go.disabled=!readTerms.checked || !destination}
-terms.onclose=()=>{destination='';readTerms.checked=false;go.disabled=true}
-go.onclick=()=>{
-  if(terms.open && readTerms.checked && destination) {
-    const url=destination
-    terms.close()
-    location.assign(url)
-  }
-}
+readTerms.addEventListener('change', checkTerms)
+terms.addEventListener('close', resetTerms)
+go.addEventListener('click', () => {
+  checkTerms()
+  if (go.disabled) return
+  const url = campaignURL(selectedPlan)
+  if (!url) return
+  terms.close()
+  resetTerms()
+  location.assign(url)
+})
+// A restored tab must never reuse a previous confirmation.
+addEventListener('pageshow', () => {
+  if (terms.open) terms.close()
+  resetTerms()
+  refreshSupport()
+})
+document.addEventListener('visibilitychange', refreshSupport)
+refreshSupport()

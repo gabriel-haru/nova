@@ -161,7 +161,7 @@ footer a{justify-self:end}
 
 #apoie h2{max-width:24ch;font-size:clamp(35px,4vw,68px);margin-bottom:20px}
 .support-body>p{max-width:78ch}
-#availability,#closed{color:#efb38c;font-size:.94em}
+#ended{color:#efb38c;font-size:.94em}
 .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,36px)}
 .tiers article{display:flex;flex-direction:column;margin:8px 0 20px;min-width:0}
 .tiers h3,#terms h3{margin:0 0 8px;font-size:clamp(21px,2vw,30px);letter-spacing:-.03em}
@@ -172,12 +172,15 @@ footer a{justify-self:end}
 .open-terms:hover,#terms #go:enabled{background:var(--blue);color:var(--ink)}
 #terms{background:var(--ink);color:#ededea;border:var(--line);width:min(700px,94vw);max-height:88vh;max-height:88dvh;overscroll-behavior:contain;padding:clamp(20px,4vw,38px);font-size:16px}
 #terms::backdrop{background:#040609d9}
-#terms form{display:flex;justify-content:flex-end;position:sticky;top:0}
+#terms form{display:flex;justify-content:flex-end;position:sticky;top:0;pointer-events:none}
+#terms form button{pointer-events:auto}
 #terms h2{font-size:clamp(30px,5vw,44px);margin:10px 0 20px}
 #terms h3{margin-top:26px;font-size:21px}
 #terms p{margin:10px 0}
 #selected{color:var(--blue);font-weight:bold}
-#terms label{border-top:var(--line);margin-top:22px;padding-block:18px;display:flex;gap:12px;cursor:pointer}
+#terms #next-step{border-top:var(--line);padding-top:20px;margin:22px 0 0;color:var(--blue);font-weight:600}
+#terms #go{width:100%;line-height:1.35}
+#terms label{padding-block:18px;display:flex;gap:12px;cursor:pointer}
 #terms input{flex:none;width:22px;height:22px;accent-color:var(--blue)}
 #terms #go:disabled{cursor:not-allowed;opacity:.6}
 #terms a{color:var(--blue);overflow-wrap:anywhere}
