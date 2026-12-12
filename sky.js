@@ -14,9 +14,6 @@ function language(en) {
   root.lang = en ? 'en' : 'pt-BR'
   toggle.setAttribute('aria-checked', String(en))
   toggle.setAttribute('aria-label', en ? 'Language: English' : 'Idioma: inglês')
-  document.querySelector('meta[name=description]').content = en
-    ? 'N.O.V.A. — Independent research into perception, memory and technology.'
-    : 'N.O.V.A. — Pesquisa independente sobre percepção, memória e tecnologia.'
 }
 try { language(localStorage.getItem('nova-lang') === 'en') } catch { language(false) }
 toggle.onclick = () => {
@@ -32,7 +29,6 @@ function displayPage() {
   })
   cue.hidden = active === screens.length - 1
   if (!cue.hidden) cue.href = links[active + 1].hash
-  document.title = links[active].innerText + ' · N.O.V.A.'
 }
 root.classList.add('ready')
 displayPage()
