@@ -6,18 +6,20 @@
 <meta name="theme-color" content="#101113">
 <meta name="description" content="Projeto N.O.V.A. — pesquisa independente sobre percepção, memória e interação com tecnologia.">
 <title>N.O.V.A.</title>
-<link rel="stylesheet" href="sky.css?v=6">
+<link rel="stylesheet" href="sky.css?v=7">
 <script defer src="sky.js?v=6"></script></head>
 <body><div class="dots" aria-hidden="true"></div>
 <header>
 <a href="#inicio" class="brand">N.O.V.A.</a>
-<nav><a href="#inicio"><span lang="pt-BR">Início</span><span lang="en">Home</span></a><a href="#proposito"><span lang="pt-BR">Propósito</span><span lang="en">Purpose</span></a><a href="#arquivos"><span lang="pt-BR">Arquivos</span><span lang="en">Archive</span></a><a href="#apoie"><span lang="pt-BR">Apoie</span><span lang="en">Support</span></a><a href="#sobre"><span lang="pt-BR">Sobre mim</span><span lang="en">About me</span></a><a href="#contato"><span lang="pt-BR">Contato</span><span lang="en">Contact</span></a></nav>
+<nav><a href="#inicio"><span lang="pt-BR">Início</span><span lang="en">Home</span></a><a href="#proposito"><span lang="pt-BR">Propósito</span><span lang="en">Purpose</span></a><a href="#arquivos"><span lang="pt-BR">Arquivos</span><span lang="en">Archive</span></a><a href="#apoie" class="support-link"><span lang="pt-BR">Nos apoie!</span><span lang="en">Support us!</span></a><a href="#sobre"><span lang="pt-BR">Sobre mim</span><span lang="en">About me</span></a><a href="#contato"><span lang="pt-BR">Contato</span><span lang="en">Contact</span></a></nav>
 <button type="button" id="lang" role="switch" aria-checked="false" aria-label="English"><span>PT</span><i></i><span>ENG</span></button>
 </header>
 <div id="stage">
 <div class="screen" tabindex="-1" aria-labelledby="heading-inicio">
 <main id="inicio">
-<canvas id="art" width="1200" height="1100" aria-hidden="true"></canvas>
+<div class="ring" aria-hidden="true">
+  <canvas id="art" width="1200" height="1100"></canvas>
+</div>
 
 <h1 id="heading-inicio">N.O.V.A.</h1><b><span lang="pt-BR">O desconhecido começa</span><span lang="en">The unknown begins</span><br><span lang="pt-BR">com uma pergunta.</span><span lang="en">with a question.</span></b>
 <p><span lang="pt-BR">Existe uma ideia em desenvolvimento. Uma tentativa de compreender novas formas de conexão entre tecnologia, conhecimento e o mundo que nos cerca.</span><span lang="en">An idea is taking shape. An attempt to understand new connections between technology, knowledge and the world around us.</span></p><div class="actions"><a class="btn" href="#proposito"><span lang="pt-BR">Explore o propósito →</span><span lang="en">Explore the purpose →</span></a><a href="#arquivos"><span lang="pt-BR">Acesse os arquivos →</span><span lang="en">Visit the archive →</span></a></div></main>
@@ -95,7 +97,25 @@
 <p><span lang="pt-BR">Obrigado por estar aqui.</span><span lang="en">Thank you for being here.</span></p></section>
 </div>
 <div class="screen" tabindex="-1" aria-labelledby="heading-contato">
-<section id="contato"><small><span lang="pt-BR">05 / Contato</span><span lang="en">05 / Contact</span></small><h2 id="heading-contato"><span lang="pt-BR">Entre em contato.</span><span lang="en">Get in touch.</span></h2><p><span lang="pt-BR">E-mail</span><span lang="en">Email</span></p><strong><span lang="pt-BR">EMAIL AQUI</span><span lang="en">EMAIL AQUI</span></strong></section><footer>
+<section id="contato">
+  <small><span lang="pt-BR">05 / Contato</span><span lang="en">05 / Contact</span></small>
+  <h2 id="heading-contato"><span lang="pt-BR">Entre em contato.</span><span lang="en">Get in touch.</span></h2>
+  <dl class="contact-links">
+    <dt><span lang="pt-BR">E-mail</span><span lang="en">Email</span></dt>
+    <dd><a href="mailto:gabrielharuo8@gmail.com" class="email">gabrielharuo8@gmail.com</a></dd>
+    <dt><span lang="pt-BR">Siga-nos</span><span lang="en">Follow us</span></dt>
+    <dd>
+      <a class="instagram" href="https://www.instagram.com/projectnova.26?jplx=MXN6MHB0MGxpNzlodw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram @projectnova.26" title="@projectnova.26">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="6"></rect>
+          <circle cx="12" cy="12" r="4.6"></circle>
+          <circle cx="18" cy="6" r="1.25" stroke="none" fill="currentColor"></circle>
+        </svg>
+      </a>
+    </dd>
+  </dl>
+</section>
+<footer>
 <div class="credit"><span lang="pt-BR">Feito com <b>♥</b> por: Gabriel Haruo.</span><span lang="en">Made with <b>♥</b> by: Gabriel Haruo.</span></div>
 <div id="face" aria-hidden="true">(˶ᵔ ᵕ ᵔ˶)</div>
 <a href="#inicio"><span lang="pt-BR">Voltar ao topo ↑</span><span lang="en">Back to top ↑</span></a></footer>
