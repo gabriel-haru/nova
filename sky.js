@@ -110,6 +110,7 @@ function step(direction) {
 // Treat trackpad momentum as part of the original gesture.
 let lastWheel = -Infinity, delta = 0, lastDirection = 0, consumed = false
 addEventListener('wheel', e => {
+  if (document.querySelector("dialog[open]")) return
   if (e.ctrlKey || e.metaKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return
   const dir = Math.sign(e.deltaY)
   const now = performance.now()
@@ -144,6 +145,7 @@ addEventListener('wheel', e => {
 }, {passive:false})
 
 addEventListener('touchstart', e => {
+  if (document.querySelector("dialog[open]")) {touch=null;return}
   touch = null
   if (changing || e.touches.length !== 1) return
   const point = e.touches[0], panel = screens[active]
@@ -159,6 +161,7 @@ addEventListener('touchend', e => {
 }, {passive:true})
 
 addEventListener('keydown', e => {
+  if (document.querySelector("dialog[open]")) return
   if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.target.matches('input,textarea,select,[contenteditable]')) return
   if (e.key === ' ' && e.target.closest('button,summary')) return
   const panel=screens[active]
@@ -278,3 +281,38 @@ document.querySelectorAll('#art, summary canvas').forEach((el,index)=>{
  }
 })
 
+
+// Insert only verified campaign URLs after publication on APOIA.se.
+const campaigns={observador:'',colaborador:'',pioneiro:''}
+const terms=document.querySelector('#terms')
+const readTerms=document.querySelector('#read-terms')
+const go=document.querySelector('#go')
+let destination=''
+function campaignURL(plan){
+  try{
+    const url=new URL(campaigns[plan])
+    return url.origin==='https://apoia.se' && url.pathname.length>1 && !url.username && !url.password ? url.href : ''
+  }catch{return ''}
+}
+if(Object.keys(campaigns).some(campaignURL))document.querySelector('#availability').hidden=true
+for(const btn of document.querySelectorAll('.open-terms')){
+  const card=btn.closest('article')
+  btn.addEventListener('click',()=>{
+    destination=campaignURL(card.dataset.plan)
+    document.querySelector('#selected').textContent=['h3','strong','small','p'].map(s=>card.querySelector(s).innerText).join(' · ')
+    readTerms.checked=false
+    go.disabled=true
+    document.querySelector('#closed').hidden=Boolean(destination)
+    terms.showModal()
+    terms.scrollTop=0
+  })
+}
+readTerms.onchange=()=>{go.disabled=!readTerms.checked || !destination}
+terms.onclose=()=>{destination='';readTerms.checked=false;go.disabled=true}
+go.onclick=()=>{
+  if(terms.open && readTerms.checked && destination) {
+    const url=destination
+    terms.close()
+    location.assign(url)
+  }
+}
