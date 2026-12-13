@@ -4,7 +4,8 @@ const links = [...document.querySelectorAll('nav a')]
 const cue = document.querySelector('.cue')
 const toggle = document.querySelector('#lang')
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
-const findPage = hash => links.findIndex(link => link.hash === hash)
+const findPage = hash => links.findIndex(link => link.hash === (hash === '#arquivos' ? '#proposito' : hash))
+if (location.hash === '#arquivos') history.replaceState(null, '', '#proposito')
 let active = Math.max(0, findPage(location.hash))
 let changing = false
 let pending = null
@@ -54,6 +55,12 @@ async function show(index, mode = 'replace', fromEnd = false) {
   const focusPanel = old.contains(document.activeElement) || document.activeElement === cue
   const next = screens[index]
   if (animate) {
+    const frame=old.querySelector('.lumi.open')
+    if (frame && frame.getBoundingClientRect().bottom>0 && frame.getBoundingClientRect().top<innerHeight) {
+      frame.classList.add('closing')
+      await Promise.all(frame.querySelector('.window').getAnimations().map(a=>a.finished.catch(()=>{})))
+      frame.classList.remove('open','closing')
+    }
     await old.animate([
       {opacity:1,transform:'translateY(0)'},
       {opacity:0,transform:'translateY(' + (-dir * 18) + 'px)'}
@@ -70,6 +77,7 @@ async function show(index, mode = 'replace', fromEnd = false) {
   if (animate) {
     const blocks = [...next.querySelectorAll(':scope > :is(main,section) > *, :scope > footer')]
     const visible = blocks.filter(el=>{
+      if (el.classList.contains('lumi')) return false
       const rect=el.getBoundingClientRect()
       return rect.bottom > 0 && rect.top < innerHeight
     })
@@ -143,7 +151,7 @@ addEventListener('wheel', e => {
 addEventListener('touchstart', e => {
   if (document.querySelector("dialog[open]")) {touch=null;return}
   touch = null
-  if (changing || e.touches.length !== 1) return
+  if (changing || e.touches.length !== 1 || e.target.closest('.lumi canvas')) return
   const point = e.touches[0], panel = screens[active]
   touch = {x:point.clientX,y:point.clientY,start:atEdge(panel,-1),end:atEdge(panel,1)}
 }, {passive:true})
@@ -159,7 +167,7 @@ addEventListener('touchend', e => {
 addEventListener('keydown', e => {
   if (document.querySelector("dialog[open]")) return
   if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.target.matches('input,textarea,select,[contenteditable]')) return
-  if (e.key === ' ' && e.target.closest('button,summary')) return
+  if (e.key === ' ' && e.target.closest('button')) return
   const panel=screens[active]
   const dir = {ArrowDown:1,ArrowUp:-1,PageDown:1,PageUp:-1,' ':e.shiftKey?-1:1}[e.key]
   if (!dir) return
@@ -261,21 +269,20 @@ motion.addEventListener('change',startGrid)
 document.addEventListener('visibilitychange',startGrid)
 startGrid()
 
-// The ring and the four archive covers remain static.
-document.querySelectorAll('#art, summary canvas').forEach((el,index)=>{
- const k=el.id==="art"?0:index+1
+// Draw the static ring once.
+{
+ const el=document.querySelector('#art')
  const c=el.getContext('2d'),{sin,cos,PI}=Math
  c.translate(el.width/2,el.height/2)
  c.fillStyle='#a3ccd3'
  c.globalCompositeOperation='lighter'
  for(let j=0;j<160;j++)for(let i=0;i<480;i++){
  let u=i*PI/240,v=j*PI/80,r=330+98*cos(v+3*u)+41*sin(4*u+v)+25*sin(7*u-v),x=r*cos(u),y=.78*r*sin(u)+104*sin(v+3*u)+52*cos(3*u)
- if(k){x=i*1.8-430;y=70*sin(k*u+v*.55)+40*cos(u*2+v)+j*.46-37}
- c.globalAlpha=(k ? .08 : .19)+.31*(1+cos(v+u*2))*.5
+ c.globalAlpha=.19+.31*(1+cos(v+u*2))*.5
  c.fillStyle=j%13?'#7cbac9':'#ffffff'
  c.fillRect(x,y,1.95,1.95)
  }
-})
+}
 
 
 // APOIA.se uses one public campaign page for both monthly rewards.

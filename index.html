@@ -12,16 +12,17 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Project NOVA by Gabriel Haruo.">
 <meta name="twitter:description" content="">
-<link rel="icon" type="image/png" sizes="16x16" href="./nova-16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="./nova-32.png">
-<link rel="icon" type="image/png" sizes="48x48" href="./nova-48.png">
+<link rel="icon" type="image/png" sizes="16x16" href="./nova-16.png?v=14">
+<link rel="icon" type="image/png" sizes="32x32" href="./nova-32.png?v=14">
+<link rel="icon" type="image/png" sizes="48x48" href="./nova-48.png?v=14">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-<link rel="stylesheet" href="sky.css?v=13">
-<script defer src="sky.js?v=11"></script></head>
+<link rel="stylesheet" href="sky.css?v=14">
+<script defer src="sky.js?v=14"></script>
+<script defer src="lumi.js?v=14"></script></head>
 <body><div class="dots" aria-hidden="true"></div>
 <header>
 <a href="#inicio" class="brand">N.O.V.A.</a>
-<nav><a href="#inicio"><span lang="pt-BR">Início</span><span lang="en">Home</span></a><a href="#proposito"><span lang="pt-BR">Propósito</span><span lang="en">Purpose</span></a><a href="#arquivos"><span lang="pt-BR">Arquivos</span><span lang="en">Archive</span></a><a href="#apoie" class="support-link"><span lang="pt-BR">Nos apoie!</span><span lang="en">Support us!</span></a><a href="#sobre"><span lang="pt-BR">Sobre mim</span><span lang="en">About me</span></a><a href="#contato"><span lang="pt-BR">Contato</span><span lang="en">Contact</span></a></nav>
+<nav><a href="#inicio"><span lang="pt-BR">Início</span><span lang="en">Home</span></a><a href="#proposito"><span lang="pt-BR">Propósito</span><span lang="en">Purpose</span></a><a href="#apoie" class="support-link"><span lang="pt-BR">Apoie-nos!</span><span lang="en">Support us!</span></a><a href="#sobre"><span lang="pt-BR">Sobre mim</span><span lang="en">About me</span></a><a href="#contato"><span lang="pt-BR">Contato</span><span lang="en">Contact</span></a></nav>
 <button type="button" id="lang" role="switch" aria-checked="false" aria-label="English"><span>PT</span><i></i><span>ENG</span></button>
 </header>
 <div id="stage">
@@ -36,11 +37,36 @@
   <div class="meaning"><span lang="pt-BR">(Núcleo de Observação, Voz e Autonomia.)</span><span lang="en">(Nucleus of Observation, Voice and Autonomy.)</span></div>
 </div>
 <b><span lang="pt-BR">O desconhecido começa</span><span lang="en">The unknown begins</span><br><span lang="pt-BR">com uma pergunta.</span><span lang="en">with a question.</span></b>
-<p><span lang="pt-BR">Existe uma ideia em desenvolvimento. Uma tentativa de compreender novas formas de conexão entre tecnologia, conhecimento e o mundo que nos cerca.</span><span lang="en">An idea is taking shape. An attempt to understand new connections between technology, knowledge and the world around us.</span></p><div class="actions"><a class="btn" href="#proposito"><span lang="pt-BR">Explore o propósito →</span><span lang="en">Explore the purpose →</span></a><a href="#arquivos"><span lang="pt-BR">Acesse os arquivos →</span><span lang="en">Visit the archive →</span></a></div></main>
+<p><span lang="pt-BR">Existe uma ideia em desenvolvimento. Uma tentativa de compreender novas formas de conexão entre tecnologia, conhecimento e o mundo que nos cerca.</span><span lang="en">An idea is taking shape. An attempt to understand new connections between technology, knowledge and the world around us.</span></p><div class="actions"><a class="btn" href="#proposito"><span lang="pt-BR">Explore o propósito →</span><span lang="en">Explore the purpose →</span></a></div></main>
 </div>
 <div class="screen" tabindex="-1" aria-labelledby="heading-proposito">
-<section id="proposito"><small><span lang="pt-BR">01 / Propósito</span><span lang="en">01 / Purpose</span></small>
+<section class="showcase" id="proposito">
+<div class="intro"><small><span lang="pt-BR">01 / Propósito</span><span lang="en">01 / Purpose</span></small>
 <h2 id="heading-proposito"><span lang="pt-BR">O que existe além da resposta?</span><span lang="en">What lies beyond the answer?</span></h2>
+</div>
+<figure class="lumi" data-file="LUMI-Original.glb" data-yaw="0.61" data-pitch="0.26">
+  <div class="model-id" id="original-label">L.U.M.I. <span>/</span> Original</div>
+  <div class="aperture">
+    <div class="window">
+      <div class="studio">
+        <img loading="lazy" src="Original.webp" width="800" height="800" alt="L.U.M.I.">
+        <canvas hidden tabindex="0" role="group" aria-labelledby="original-label" aria-describedby="original-help"></canvas>
+      </div>
+      <i></i><i></i><i></i><i></i>
+    </div>
+  </div>
+  <figcaption>
+    <div class="controls" hidden>
+      <span class="hint"><span lang="pt-BR">Arraste para girar</span><span lang="en">Drag to rotate</span></span>
+      <button type="button" data-action="spin" title="Pausar rotação" data-en="Pause rotation" data-pt="Pausar rotação" aria-label="Pausar rotação"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14M16 5v14"/><path class="play" d="M7 4l12 8-12 8Z"/></svg></button><button type="button" data-action="out" title="Afastar" data-en="Zoom out" data-pt="Afastar" aria-label="Afastar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" data-action="in" title="Aproximar" data-en="Zoom in" data-pt="Aproximar" aria-label="Aproximar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button><button type="button" data-action="reset" title="Restaurar vista" data-en="Reset view" data-pt="Restaurar vista" aria-label="Restaurar vista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button>
+    </div>
+    <span hidden id="original-help"><span lang="pt-BR">Use as setas para girar, + e − para o zoom e a barra de espaço para pausar ou retomar a rotação.</span><span lang="en">Use the arrow keys to rotate, + and − to zoom, and the space bar to pause or resume rotation.</span></span>
+    <div class="load-state" role="status"><span lang="pt-BR">Carregando modelo 3D…</span><span lang="en">Loading 3D model…</span></div>
+    <div class="unavailable" hidden><span lang="pt-BR">Prévia estática. O 3D não está disponível.</span><span lang="en">Static preview. 3D is unavailable.</span></div>
+    <div class="disclaimer"><span lang="pt-BR">Representação artística fora de escala. O projeto pode sofrer alterações.</span><span lang="en">Artist’s impression, not to scale. The design may change.</span></div>
+  </figcaption>
+</figure>
+<div class="purpose-body">
 <p><span lang="pt-BR">A tecnologia nos permite encontrar informações, automatizar tarefas e estabelecer novas formas de comunicação. Mas ainda há perguntas que merecem ser exploradas.</span><span lang="en">Technology helps us find information, automate tasks and discover new ways to communicate. Yet some questions still deserve a closer look.</span></p>
 <p><span lang="pt-BR">Como um sistema pode interpretar o que acontece ao seu redor? Como experiências anteriores podem influenciar suas próximas interações? Como a curiosidade pode ser representada por mecanismos computacionais?</span><span lang="en">How can a system interpret its surroundings? How might past experiences shape future interactions? How could computational processes represent curiosity?</span></p>
 <p><span lang="pt-BR">O N.O.V.A. nasce da vontade de investigar essas possibilidades.</span><span lang="en">These questions inspired N.O.V.A.</span></p>
@@ -61,39 +87,39 @@
 <p><span lang="pt-BR">O caminho ainda está sendo construído. Mais do que prometer um resultado final, o N.O.V.A. propõe acompanhar a descoberta.</span><span lang="en">The path is still taking shape. N.O.V.A. invites you to follow the discoveries as they unfold, without promising a particular outcome.</span></p><h3><span lang="pt-BR">Toda descoberta começa em algum lugar.</span><span lang="en">Every discovery starts somewhere.</span></h3>
 <p><span lang="pt-BR">Entre possibilidades, experimentos e pequenas conquistas, um projeto toma forma. Cada etapa revela novas perguntas, e cada resposta abre espaço para outras descobertas.</span><span lang="en">A project takes shape through possibilities, experiments and small victories. Each step reveals more questions, and every answer opens the door to further discoveries.</span></p>
 <p><span lang="pt-BR">O N.O.V.A. é uma iniciativa independente em desenvolvimento. Este espaço reúne fragmentos de sua trajetória, suas motivações e os caminhos que ainda serão explorados.</span><span lang="en">N.O.V.A. is an independent project in development. This space brings together fragments of its history, its motivations and the paths still to explore.</span></p>
-<p><span lang="pt-BR">Você está convidado a acompanhar essa evolução.</span><span lang="en">You are invited to follow its progress.</span></p></section>
-</div>
-<div class="screen" tabindex="-1" aria-labelledby="heading-arquivos">
-<section id="arquivos"><small><span lang="pt-BR">02 / Arquivos</span><span lang="en">02 / Archive</span></small>
-<h2 id="heading-arquivos"><span lang="pt-BR">Fragmentos de uma evolução</span><span lang="en">Fragments of a work in progress</span></h2>
-<p><span lang="pt-BR">Nem toda descoberta acontece de uma vez. Algumas surgem em pequenos testes; outras exigem inúmeras tentativas.</span><span lang="en">Some discoveries emerge from small tests. Others take countless attempts.</span></p>
-<p><span lang="pt-BR">Este arquivo reúne registros selecionados do desenvolvimento do N.O.V.A. Cada publicação representa um fragmento de algo maior.</span><span lang="en">This archive brings together selected moments in the development of N.O.V.A. Each entry is part of a larger story.</span></p><div class="grid">
-<details>
-<summary><canvas width="800" height="260" aria-hidden="true"></canvas><small><span lang="pt-BR">001 / PERCEPÇÃO</span><span lang="en">001 / Perception</span></small><strong><span lang="pt-BR">O primeiro olhar</span><span lang="en">A first look</span></strong><span lang="pt-BR">Base experimental testada</span><span lang="en">Experimental foundation tested</span></summary>
-<p><span lang="pt-BR">Antes de interpretar o mundo, é preciso observá-lo.</span><span lang="en">Before interpreting the world, we need to observe it.</span></p>
-<p><span lang="pt-BR">Uma das primeiras etapas do projeto envolveu a construção de um sistema capaz de reconhecer elementos do ambiente utilizando processamento local. O objetivo não era apenas identificar objetos, mas estabelecer uma base para perceber mudanças ao longo do tempo.</span><span lang="en">One of the first steps was building a system that could recognize elements in its surroundings using local processing. Identifying objects laid the groundwork for detecting changes over time.</span></p>
-<p><span lang="pt-BR">Esse foi o início de uma nova camada de percepção.</span><span lang="en">That marked the beginning of a new layer of perception.</span></p></details>
-<details>
-<summary><canvas width="800" height="260" aria-hidden="true"></canvas><small><span lang="pt-BR">002 / CONTINUIDADE</span><span lang="en">002 / Continuity</span></small><strong><span lang="pt-BR">Quando algo muda</span><span lang="en">When something changes</span></strong><span lang="pt-BR">Validação experimental realizada</span><span lang="en">Experimental validation complete</span></summary>
-<p><span lang="pt-BR">Uma imagem representa um instante. Uma sequência pode revelar um acontecimento.</span><span lang="en">An image captures a moment. A sequence can reveal an event.</span></p>
-<p><span lang="pt-BR">O projeto avançou na direção de reconhecer transições estáveis, distinguir oscilações momentâneas e evitar conclusões quando as informações disponíveis são insuficientes.</span><span lang="en">The project advanced toward recognizing lasting changes, distinguishing them from brief fluctuations and withholding judgment when information is insufficient.</span></p>
-<p><span lang="pt-BR">Nem toda mudança deve se tornar uma lembrança.</span><span lang="en">Not every change should become a memory.</span></p></details>
-<details>
-<summary><canvas width="800" height="260" aria-hidden="true"></canvas><small><span lang="pt-BR">003 / MEMÓRIA</span><span lang="en">003 / Memory</span></small><strong><span lang="pt-BR">Aquilo que permanece</span><span lang="en">What remains</span></strong><span lang="pt-BR">Validação experimental realizada</span><span lang="en">Experimental validation complete</span></summary>
-<p><span lang="pt-BR">Em um teste de dois minutos, quatro mudanças visuais foram reconhecidas. Uma foi selecionada como registro principal, outra foi associada como complemento e duas foram descartadas por repetição.</span><span lang="en">In a two-minute test, the system detected four visual changes. It selected one as the main record, linked another as context and discarded two as duplicates.</span></p>
-<p><span lang="pt-BR">As informações foram recuperadas posteriormente, em duas consultas independentes.</span><span lang="en">The information was later retrieved in two independent queries.</span></p>
-<p><span lang="pt-BR">Um pequeno passo em direção à construção de um histórico de experiências observadas.</span><span lang="en">A small step toward building a history of observed experiences.</span></p></details>
-<details>
-<summary><canvas width="800" height="260" aria-hidden="true"></canvas><small><span lang="pt-BR">005 / HORIZONTE</span><span lang="en">005 / Horizon</span></small><strong><span lang="pt-BR">O próximo fragmento</span><span lang="en">The next fragment</span></strong><span lang="pt-BR">Em desenvolvimento</span><span lang="en">In development</span></summary>
-<p><span lang="pt-BR">O que acontece quando um sistema não apenas registra uma experiência, mas pode recorrer a ela para compreender uma nova situação?</span><span lang="en">What happens when a system can draw on an experience it recorded to make sense of a new situation?</span></p>
-<p><span lang="pt-BR">Essa é uma das próximas perguntas do N.O.V.A.</span><span lang="en">That is one of the next questions for N.O.V.A.</span></p>
-<p><span lang="pt-BR">Outras descobertas serão compartilhadas à medida que forem testadas.</span><span lang="en">Further findings will be shared as testing progresses.</span></p></details></div></section>
+<p><span lang="pt-BR">Você está convidado a acompanhar essa evolução.</span><span lang="en">You are invited to follow its progress.</span></p></div></section>
 </div>
 <div class="screen" tabindex="-1" aria-labelledby="heading-apoie">
-<section id="apoie"><small><span lang="pt-BR">03 / Apoie</span><span lang="en">03 / Support</span></small>
+<section class="showcase" id="apoie">
+<div class="intro"><small><span lang="pt-BR">02 / Apoie-nos</span><span lang="en">02 / Support</span></small>
 <h2 id="heading-apoie"><span lang="pt-BR">Ajude a construir o próximo passo.</span><span lang="en">Help build the next step.</span></h2>
+</div>
+<figure class="lumi" data-file="LUMI-Apoiadores.glb" data-yaw="2.23" data-pitch="0.22">
+  <div class="model-id" id="support-label">L.U.M.I. <span>/</span> <span lang="pt-BR">Apoiadores</span><span lang="en">Supporters</span></div>
+  <div class="aperture">
+    <div class="window">
+      <div class="studio">
+        <img loading="lazy" src="Apoiadores.webp" width="800" height="800" alt="L.U.M.I.">
+        <canvas hidden tabindex="0" role="group" aria-labelledby="support-label" aria-describedby="support-help"></canvas>
+      </div>
+      <i></i><i></i><i></i><i></i>
+    </div>
+  </div>
+  <figcaption>
+    <div class="controls" hidden>
+      <span class="hint"><span lang="pt-BR">Arraste para girar</span><span lang="en">Drag to rotate</span></span>
+      <button type="button" data-action="spin" title="Pausar rotação" data-en="Pause rotation" data-pt="Pausar rotação" aria-label="Pausar rotação"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14M16 5v14"/><path class="play" d="M7 4l12 8-12 8Z"/></svg></button><button type="button" data-action="out" title="Afastar" data-en="Zoom out" data-pt="Afastar" aria-label="Afastar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" data-action="in" title="Aproximar" data-en="Zoom in" data-pt="Aproximar" aria-label="Aproximar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button><button type="button" data-action="reset" title="Restaurar vista" data-en="Reset view" data-pt="Restaurar vista" aria-label="Restaurar vista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button>
+    </div>
+    <span hidden id="support-help"><span lang="pt-BR">Use as setas para girar, + e − para o zoom e a barra de espaço para pausar ou retomar a rotação.</span><span lang="en">Use the arrow keys to rotate, + and − to zoom, and the space bar to pause or resume rotation.</span></span>
+    <div class="load-state" role="status"><span lang="pt-BR">Carregando modelo 3D…</span><span lang="en">Loading 3D model…</span></div>
+    <div class="unavailable" hidden><span lang="pt-BR">Prévia estática. O 3D não está disponível.</span><span lang="en">Static preview. 3D is unavailable.</span></div>
+    <div class="disclaimer"><span lang="pt-BR">Representação artística fora de escala. O projeto pode sofrer alterações.</span><span lang="en">Artist’s impression, not to scale. The design may change.</span></div>
+  </figcaption>
+</figure>
+
 <div class="support-body">
 <p><span lang="pt-BR">O N.O.V.A. é um projeto independente. Seu apoio ajuda a custear componentes, sensores, ferramentas e testes. Acompanhar e compartilhar o projeto também ajuda.</span><span lang="en">N.O.V.A. is an independent project. Your support helps pay for components, sensors, tools and testing. Following and sharing the project helps too.</span></p>
+<p class="guide"><span lang="pt-BR">Gire o L.U.M.I. para ver exemplos de nomes nas laterais e de logotipos na traseira.</span><span lang="en">Rotate L.U.M.I. to see sample names on the sides and logos on the back.</span></p>
 <div class="tiers"><article data-plan="observador"><h3 id="plan-observador"><span lang="pt-BR">Observador</span><span lang="en">Observer</span></h3>
 <strong>R$ 10</strong><small><span lang="pt-BR">Pagamento único</span><span lang="en">One-time payment</span></small>
 <p><span lang="pt-BR">Acesso à planilha mensal de gastos e às novidades exclusivas até o fim do projeto.</span><span lang="en">Access to monthly expense reports and exclusive updates until the project ends.</span></p>
@@ -110,21 +136,23 @@
 </div><p><span lang="pt-BR">O apoio é voluntário. Você não recebe um produto, uma participação no projeto ou retorno financeiro. As modalidades mensais continuam até o cancelamento.</span><span lang="en">Support is voluntary. You receive no product, equity or financial return. Monthly contributions continue until canceled.</span></p>
 <h3><span lang="pt-BR">Transparência</span><span lang="en">Transparency</span></h3>
 <p><span lang="pt-BR">Vou publicar um resumo das despesas e do saldo final. Se sobrar dinheiro no encerramento, usarei todo o saldo para comprar produtos e doá-los a famílias em situação de vulnerabilidade. A prestação de contas incluirá fotos dos produtos, a lista de compras e os comprovantes, preservando a identidade das famílias.</span><span lang="en">I will publish an expense summary and the final balance. When the project ends, I will use any remaining funds to buy goods for families in need. The report will include photos of the goods, an itemized list and receipts, while protecting the families’ privacy.</span></p>
-<a class="btn" href="#arquivos"><span lang="pt-BR">Acompanhar o desenvolvimento →</span><span lang="en">Follow development →</span></a></div></section>
+</div></section>
 </div>
 <div class="screen" tabindex="-1" aria-labelledby="heading-sobre">
-<section id="sobre"><small><span lang="pt-BR">04 / Sobre mim</span><span lang="en">04 / About me</span></small>
+<section id="sobre">
+<div class="intro"><small><span lang="pt-BR">03 / Sobre mim</span><span lang="en">03 / About me</span></small>
 <h2 id="heading-sobre"><span lang="pt-BR">Por trás do N.O.V.A.</span><span lang="en">Behind N.O.V.A.</span></h2>
-<p><span lang="pt-BR">Sou o criador e desenvolvedor do projeto N.O.V.A.</span><span lang="en">I created and develop N.O.V.A.</span></p>
-<p><span lang="pt-BR">O projeto nasceu do meu interesse por tecnologia e pela possibilidade de construir algo que explore novas formas de interação entre pessoas e sistemas inteligentes.</span><span lang="en">The project grew out of my interest in technology and the possibility of exploring new ways for people to interact with intelligent systems.</span></p>
-<p><span lang="pt-BR">Ao longo do desenvolvimento, tenho buscado integrar diferentes áreas, como programação, inteligência artificial, visão computacional e robótica. Cada avanço é acompanhado por testes, revisões e novas perguntas.</span><span lang="en">I bring together programming, artificial intelligence, computer vision and robotics. Each step brings tests, revisions and new questions.</span></p>
-<p><span lang="pt-BR">O N.O.V.A. é também uma jornada de aprendizado. Não se trata de apresentar uma tecnologia perfeita, mas de compreender suas possibilidades, reconhecer suas limitações e continuar evoluindo.</span><span lang="en">N.O.V.A. is also a learning process. I want to understand what the technology can do, recognize its limits and keep improving it.</span></p>
-<p><span lang="pt-BR">Este espaço é onde compartilho parte dessa trajetória e convido outras pessoas a acompanhá-la.</span><span lang="en">Here I share part of that journey and invite you to follow along.</span></p>
-<p><span lang="pt-BR">Obrigado por estar aqui.</span><span lang="en">Thank you for being here.</span></p></section>
+</div>
+<div class="portrait"><img src="foto1.webp" width="1153" height="1364" loading="lazy" alt="Gabriel Haruo"></div>
+<div class="bio">
+<p><span lang="pt-BR">Olá! Meu nome é Gabriel Haruo. Sou formado em Eletrônica e trabalho como técnico em eletroeletrônica.</span><span lang="en">Hi! I’m Gabriel Haruo. I studied electronics and work as an electrical and electronics technician.</span></p>
+<p><span lang="pt-BR">“Será que consigo desenvolver uma inteligência artificial?” Foi assim que o N.O.V.A. começou. Depois, decidi levar o desafio um passo adiante e construir um robô autônomo.</span><span lang="en">“Could I develop my own AI?” That’s how N.O.V.A. began. Then I decided to take the challenge a step further and build an autonomous robot.</span></p>
+<p><span lang="pt-BR">Sei que o robô não vai ser perfeito. Quero aprender com cada teste, entender o que deu errado e tentar de novo. Acima de tudo, espero que ver o N.O.V.A. ganhar forma desperte em mais pessoas a vontade de explorar a robótica e a inteligência artificial.</span><span lang="en">I know the robot won’t be perfect. I want to learn from each test, figure out what went wrong and try again. Most of all, I hope that seeing N.O.V.A. take shape inspires more people to explore robotics and artificial intelligence.</span></p>
+</div></section>
 </div>
 <div class="screen" tabindex="-1" aria-labelledby="heading-contato">
 <section id="contato">
-  <small><span lang="pt-BR">05 / Contato</span><span lang="en">05 / Contact</span></small>
+  <small><span lang="pt-BR">04 / Contato</span><span lang="en">04 / Contact</span></small>
   <h2 id="heading-contato"><span lang="pt-BR">Entre em contato.</span><span lang="en">Get in touch.</span></h2>
   <dl class="contact-links">
     <dt><span lang="pt-BR">E-mail</span><span lang="en">Email</span></dt>

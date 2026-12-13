@@ -7,8 +7,8 @@
 body{margin:0;font:17px/1.6 Arial,sans-serif}
 html[lang=en] span[lang=pt-BR],html[lang=pt-BR] span[lang=en],[hidden]{display:none!important}
 a{color:inherit;text-decoration:none}
-a:hover,summary:hover strong{color:var(--blue);text-decoration:underline}
-:is(a,summary,button):focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+a:hover{color:var(--blue);text-decoration:underline}
+:is(a,button,canvas):focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 header,footer,.actions,nav{display:flex;align-items:center;flex-wrap:wrap;gap:2.4vw}
 header,footer{margin:0 var(--gutter);justify-content:space-between;font-size:15px}
 header{border-bottom:var(--line);min-height:76px;padding:12px 0;gap:12px;z-index:2}
@@ -71,19 +71,10 @@ strong{display:block;font-size:clamp(25px,2.4vw,40px);margin:12px 0;color:white}
   .contact-links{grid-template-columns:1fr;gap:0}
   .contact-links dt:not(:first-child){margin-top:16px}
 }
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px;align-items:start}
-details{border-top:var(--line);padding:22px;color:#bdc2c7;font-size:16px;min-width:0}
-summary{cursor:pointer;list-style:none}
-summary:after{display:block;margin-top:15px;font:14px monospace;color:var(--blue);content:"+ Ler registro"}
-details[open] summary:after{content:"− Fechar registro"}
-html[lang=en] summary:after{content:"+ Read entry"}
-html[lang=en] details[open] summary:after{content:"− Close entry"}
-summary canvas{width:100%;background:var(--ink);margin-bottom:16px}
 @media(min-width:1050px){
-  section:not(#arquivos,#apoie){display:flow-root}
-  section:not(#arquivos,#apoie)>:is(small,h2){display:block;float:left;clear:left;width:43%}
-  section:not(#arquivos,#apoie)>:not(small,h2){margin-left:48%}
-  section:not(#arquivos,#apoie)>p:first-of-type{margin-top:0}
+  #contato{display:flow-root}
+  #contato>:is(small,h2){display:block;float:left;clear:left;width:43%}
+  #contato>.contact-links{margin-left:48%}
 }
 
 /* A regular 18px lattice. Only selected points stretch into strokes. */
@@ -134,7 +125,6 @@ footer a{justify-self:end}
   main p{font-size:15px;margin-top:14px;max-width:100%}
   .actions{margin-top:20px;gap:14px;font-size:14px}
   .actions .btn{padding:12px}
-  .grid{grid-template-columns:1fr}
   small,footer{font-size:11px}
   .cue{font-size:10px;padding-block:9px max(16px,env(safe-area-inset-bottom))}
   .cue i{width:125px}
@@ -144,7 +134,7 @@ footer a{justify-self:end}
   footer a{justify-self:center;padding:6px}
 }
 @media(max-width:420px){
-  nav{display:grid;grid-template-columns:repeat(3,1fr)}
+  nav{font-size:clamp(11px,3.14vw,13px);gap:2px}
   .actions{font-size:13px}
 }
 @media(max-height:500px){
@@ -166,7 +156,7 @@ footer a{justify-self:end}
 #apoie h2{max-width:24ch;font-size:clamp(35px,4vw,68px);margin-bottom:20px}
 .support-body>p{max-width:78ch}
 #ended{color:#efb38c;font-size:.94em}
-.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,36px)}
+.tiers{display:grid;gap:6px}
 .tiers article{display:flex;flex-direction:column;margin:8px 0 20px;min-width:0}
 .tiers h3,#terms h3{margin:0 0 8px;font-size:clamp(21px,2vw,30px);letter-spacing:-.03em}
 .tiers p{font-size:16px;flex:1}
@@ -189,3 +179,116 @@ footer a{justify-self:end}
 #terms #go:disabled{cursor:not-allowed;opacity:.6}
 #terms a{color:var(--blue);overflow-wrap:anywhere}
 @media(max-width:800px){.tiers{grid-template-columns:1fr}}
+
+/* The model stays in view while the reader moves through a long section. */
+.showcase,#sobre{display:grid;align-content:center;align-items:start;min-width:0}
+.screen>.showcase{align-content:start;padding-block:clamp(28px,5vh,72px)}
+.showcase .intro h2,#sobre h2{margin:16px 0 24px}
+.purpose-body>p:first-child,.support-body>p:first-child,.bio p:first-child{margin-top:0}
+.purpose-body,.support-body,.bio{min-width:0}
+.support-body .guide{color:var(--blue);font-size:15px}
+.tiers article{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px;margin-bottom:6px}
+.tiers h3{grid-column:1;margin:0}
+.tiers strong{grid-column:2;grid-row:1;margin:0;font-size:clamp(22px,2vw,31px)}
+.tiers small,.tiers p,.tiers button,.tiers #ended{grid-column:1/-1}
+.tiers small{margin-top:7px}
+.tiers p{margin:10px 0 14px}
+.tiers button{justify-self:start}
+.portrait{width:100%;align-self:center;position:relative}
+.portrait::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse closest-side,#81c9d324,transparent)
+}
+.portrait img{
+  display:block;width:100%;height:auto;max-height:71vh;object-fit:contain;
+  mask-image:linear-gradient(#000 72%,transparent 99%);
+  -webkit-mask-image:linear-gradient(#000 72%,transparent 99%)
+}
+.lumi{
+  margin:0;min-width:0;justify-self:center;width:min(100%,584px,56vh);
+  color:var(--blue);font:12px/1.5 monospace;text-shadow:none
+}
+.model-id{text-transform:uppercase;letter-spacing:.12em;font-weight:bold;margin:0 0 12px}
+.model-id>span:first-child{color:#718689;margin-inline:4px}
+.aperture{position:relative;aspect-ratio:1;container-type:inline-size}
+.window{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;height:100%;
+  overflow:hidden;outline:1px solid #a3ccd32b;outline-offset:-1px
+}
+.studio{
+  width:100cqw;aspect-ratio:1;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  background:radial-gradient(ellipse at 50% 44%,#34464ded 0%,#1c2b31e6 47%,#101619c2 83%);
+  isolation:isolate
+}
+.studio::before{
+  content:"";position:absolute;left:12%;right:12%;bottom:4%;height:17%;z-index:-1;
+  background:radial-gradient(ellipse closest-side,#000b,transparent)
+}
+.studio img,.studio canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+.studio canvas{touch-action:none;cursor:grab}
+.studio canvas:active{cursor:grabbing}
+.studio canvas:focus-visible{outline-offset:-4px}
+.window i{pointer-events:none;position:absolute;width:clamp(6px,1.75cqw,11px);aspect-ratio:1;background:#badbe0}
+.window i:nth-of-type(1){left:0;top:0}
+.window i:nth-of-type(2){right:0;top:0}
+.window i:nth-of-type(3){left:0;bottom:0}
+.window i:nth-of-type(4){right:0;bottom:0}
+.lumi figcaption{margin-top:6px}
+.controls,.load-state,.unavailable{display:flex;align-items:center;min-height:44px}
+.hint{flex:1}
+.controls button{
+  width:44px;height:44px;display:grid;place-items:center;background:none;cursor:pointer;
+  color:#cce1e7;border:0;padding:0
+}
+.controls button:last-child{margin-right:-9px}
+.controls button:hover{background:#a3ccd317;color:white}
+.controls button:disabled{opacity:.35;cursor:default}
+.controls svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}
+.controls .pause{stroke-width:3}
+.lumi:not(.paused) .play,.paused .pause{display:none}
+.disclaimer{font:14px/1.5 Arial,sans-serif;color:#bcc7cb;text-wrap:pretty}
+@media(min-width:901px){
+  .showcase,#sobre{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:5vw}
+  .showcase .intro,.purpose-body,.support-body{grid-column:1}
+  .lumi{grid-row:1/3;grid-column:2;position:sticky;top:clamp(22px,5vh,72px)}
+  .showcase .intro h2,#sobre h2{font-size:clamp(40px,4.45vw,76px)}
+  #sobre .intro,.bio{grid-column:2}
+  .portrait{grid-column:1;grid-row:1/3}
+}
+@media(max-width:900px){
+  .lumi{margin:0 auto 28px;width:min(100%,470px,max(260px,48svh))}
+  .showcase,.bio{font-size:16px}
+  .portrait img{max-height:clamp(260px,42svh,470px)}
+  .portrait{margin-bottom:8px}
+  .screen>#sobre{padding-block:clamp(24px,4vh,48px)}
+  .showcase>div,#sobre>div{max-width:66ch;width:100%;justify-self:center}
+}
+@media(max-width:385px){
+  .hint{max-width:9ch;line-height:1.2}
+  .controls{justify-content:space-between}
+  .controls button{width:40px}
+}
+@media(min-width:901px) and (max-height:585px){
+  .lumi{width:min(360px,100%);position:relative;top:auto}
+}
+@media(prefers-reduced-motion:no-preference){
+  .ready .lumi:not(.open){opacity:0}
+  .lumi.open .window{animation:reveal 1.5s cubic-bezier(.5,.5,0,1) both}
+  .lumi.open .studio{animation:light .42s .74s ease-out both}
+  .lumi.open .model-id{animation:light .5s ease-out both}
+  .lumi.open figcaption{animation:light .65s .85s ease-out both}
+  .lumi.open.closing .window{animation:close-frame .48s ease-in-out both}
+  .lumi.open.closing :is(.model-id,figcaption){animation:light .2s ease-in reverse both}
+  .closing .studio{pointer-events:none}
+  @keyframes light{from{opacity:0}to{opacity:1}}
+  @keyframes reveal{
+    0%,10%{width:3.5%;height:3.5%}
+    53%{width:100%;height:3.5%}
+    100%{width:100%;height:100%}
+  }
+  @keyframes close-frame{
+    0%{width:100%;height:100%}
+    53%{width:100%;height:3.5%}
+    100%{width:3.5%;height:3.5%}
+  }
+}
