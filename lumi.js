@@ -136,6 +136,7 @@ function mount(figure) {
   const contacts = new Map()
   const yaw0 = Number(figure.dataset.yaw), pitch0 = Number(figure.dataset.pitch)
   let yaw = yaw0, pitch = pitch0, zoom = 1, spin = !reduced.matches
+  let software = false, worker = null
   let started = false, visible = false, revealed = false, draw = null, frame = 0, last = 0
 
   function labels() {
@@ -153,7 +154,8 @@ function mount(figure) {
   }
   function paint() {
     if (!draw || !visible || document.hidden || panel.hidden) return
-    const side = Math.min(1200,Math.round(canvas.clientWidth * Math.min(devicePixelRatio||1,2)))
+    const side = software ? Math.min(800,Math.round(canvas.clientWidth*1.4)) :
+      Math.min(1200,Math.round(canvas.clientWidth * Math.min(devicePixelRatio||1,2)))
     if (!side) return
     if (canvas.width !== side) canvas.width = canvas.height = side
     draw(yaw,pitch,zoom)
@@ -176,6 +178,8 @@ function mount(figure) {
     }
   }
   function fail() {
+    worker?.terminate()
+    worker = null
     draw = null
     sync()
     image.hidden = false
@@ -184,17 +188,44 @@ function mount(figure) {
     find('.load-state').hidden = true
     find('.unavailable').hidden = false
   }
+  function softwareRenderer(bytes) {
+    software = true
+    const ctx = canvas.getContext('2d')
+    if (!ctx) throw Error('Canvas unavailable')
+    worker = new Worker('lumi-cpu.js?v=15')
+    let busy = false, latest = null
+    const send = view => {
+      busy = true
+      latest = null
+      worker.postMessage(view)
+    }
+    worker.onerror = fail
+    worker.onmessage = ({data}) => {
+      const {pixels,size} = data
+      if (size === canvas.width) {
+        ctx.putImageData(new ImageData(pixels,size,size),0,0)
+        image.hidden = true
+      }
+      busy = false
+      if (latest && visible && !panel.hidden && !document.hidden) send(latest)
+    }
+    worker.postMessage({bytes},[bytes])
+    return (yaw,pitch,zoom)=>{
+      const view = {yaw,pitch,zoom,size:canvas.width}
+      if (busy) latest = view
+      else send(view)
+    }
+  }
   async function load() {
     started = true
     try {
       const gl = canvas.getContext('webgl',{alpha:true,antialias:true,powerPreference:'low-power'})
-      if (!gl) return fail()
       const response = await fetch(figure.dataset.file)
       if (!response.ok) throw Error('GLB '+response.status)
       const bytes = await response.arrayBuffer()
-      draw = renderer(gl,bytes)
+      draw = gl ? renderer(gl,bytes) : softwareRenderer(bytes)
       canvas.hidden = false
-      image.hidden = true
+      image.hidden = !software
       find('.load-state').hidden = true
       find('.unavailable').hidden = true
       find('.controls').hidden = false
