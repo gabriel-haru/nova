@@ -1,3 +1,4 @@
+// Visualizador 3D com rotação, zoom e controles por toque, mouse e teclado.
 // Renderer for the two bundled L.U.M.I. GLBs. Their meshes use rigid transforms,
 // indexed triangles, linear vertex colors and untextured metallic materials.
 (() => {

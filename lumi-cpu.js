@@ -1,3 +1,4 @@
+// Renderização dos modelos 3D em navegadores sem WebGL.
 // Software path for browsers without WebGL. This worker rasterizes the same
 // triangles as the GPU path. Only the latest camera position needs a frame.
 'use strict'
