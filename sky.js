@@ -1,3 +1,4 @@
+// Rolagem contínua entre as seções por mouse, toque ou teclado.
 const root = document.documentElement
 const screens = [...document.querySelectorAll('.screen')]
 const links = [...document.querySelectorAll('nav a')]
