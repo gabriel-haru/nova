@@ -1,3 +1,4 @@
+// Navegação e gráficos da versão anterior do site.
 // Preserva atalhos da primeira versão.
 const destino = location.hash.slice(1)
 if (document.querySelector('#art') && ['proposito','arquivos','apoie','sobre'].includes(destino)) {
