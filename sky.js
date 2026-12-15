@@ -3,6 +3,8 @@ const root = document.documentElement
 const screens = [...document.querySelectorAll('.screen')]
 const links = [...document.querySelectorAll('nav a')]
 const cue = document.querySelector('.cue')
+const readOn = document.querySelector('#read-on')
+const compact = matchMedia('(max-width: 900px)')
 const toggle = document.querySelector('#lang')
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
 const findPage = hash => links.findIndex(link => link.hash === (hash === '#arquivos' ? '#proposito' : hash))
@@ -23,14 +25,43 @@ toggle.onclick = () => {
   try { localStorage.setItem('nova-lang', root.lang) } catch {}
 }
 
+// On phones the first tap leads to the text, not past the rest of the section.
+const readingBlocks = screens.map(panel=>panel.querySelector('.purpose-body, .support-body'))
+function refreshCue() {
+  const panel = screens[active]
+  const more = compact.matches && !!readingBlocks[active] && !atEdge(panel,1)
+  if (readOn.hidden === more) readOn.hidden = !more
+  const hideCue = more || active === screens.length-1
+  if (cue.hidden !== hideCue) cue.hidden = hideCue
+}
+readOn.addEventListener('click',()=>{
+  const body = readingBlocks[active]
+  if (!body || changing) return
+  const panel = screens[active]
+  const toText = body.getBoundingClientRect().top - panel.getBoundingClientRect().top - 12
+  const stride = panel.clientHeight*.84
+  panel.scrollBy({
+    top:toText > 44 ? Math.min(toText,stride) : stride,
+    behavior:motion.matches ? 'instant' : 'smooth'
+  })
+})
+const observeReading = new ResizeObserver(refreshCue)
+screens.forEach((panel,i)=>{
+  if (!readingBlocks[i]) return
+  panel.addEventListener('scroll',()=>{ if (i===active) refreshCue() },{passive:true})
+  observeReading.observe(panel)
+  observeReading.observe(readingBlocks[i])
+})
+compact.addEventListener('change',refreshCue)
+
 function displayPage() {
   screens.forEach((screen, i) => {
     screen.hidden = i !== active
     if (i === active) links[i].setAttribute('aria-current', 'page')
     else links[i].removeAttribute('aria-current')
   })
-  cue.hidden = active === screens.length - 1
-  if (!cue.hidden) cue.href = links[active + 1].hash
+  if (active < screens.length - 1) cue.href = links[active + 1].hash
+  refreshCue()
 }
 root.classList.add('ready')
 displayPage()
@@ -74,6 +105,7 @@ async function show(index, mode = 'replace', fromEnd = false) {
     history[mode + 'State'](null, '', links[active].hash)
   }
   next.scrollTop = fromEnd ? next.scrollHeight : 0
+  refreshCue()
   if (focusPanel) next.focus({preventScroll:true})
   if (animate) {
     const blocks = [...next.querySelectorAll(':scope > :is(main,section) > *, :scope > footer')]
@@ -152,9 +184,17 @@ addEventListener('wheel', e => {
 addEventListener('touchstart', e => {
   if (document.querySelector("dialog[open]")) {touch=null;return}
   touch = null
-  if (changing || e.touches.length !== 1 || e.target.closest('.lumi canvas')) return
+  if (changing || e.touches.length !== 1) return
   const point = e.touches[0], panel = screens[active]
   touch = {x:point.clientX,y:point.clientY,start:atEdge(panel,-1),end:atEdge(panel,1)}
+}, {passive:true})
+// Once a horizontal drag or a pinch starts it cannot also turn the page.
+addEventListener('touchmove',e=>{
+  if (!touch) return
+  if (e.touches.length !== 1) {touch=null;return}
+  const dx = Math.abs(e.touches[0].clientX-touch.x)
+  const dy = Math.abs(e.touches[0].clientY-touch.y)
+  if (dx >= 9 && dx > dy) touch = null
 }, {passive:true})
 addEventListener('touchcancel', () => {touch=null}, {passive:true})
 addEventListener('touchend', e => {

@@ -301,17 +301,32 @@ function mount(figure) {
     const [a,b] = contacts.values()
     return Math.max(1,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY))
   }
+  // Let the browser handle vertical pans. A tap or a scroll must not stop the spin.
+  let gesture = ''
+  function manipulate() {
+    gesture = 'drag'
+    spin = false
+    labels()
+    sync()
+  }
   canvas.addEventListener('pointerdown',e=>{
     if (e.button !== 0 || contacts.size >= 2) return
     canvas.setPointerCapture(e.pointerId)
     contacts.set(e.pointerId,e)
-    spin = false
-    labels()
-    sync()
+    if (e.pointerType === 'touch' && contacts.size === 1) gesture = 'pending'
+    else manipulate()
   })
   canvas.addEventListener('pointermove',e=>{
     const prev = contacts.get(e.pointerId)
-    if (!prev) return
+    if (!prev || gesture === 'scroll') return
+    const starting = gesture === 'pending'
+    if (starting) {
+      const dx = Math.abs(e.clientX-prev.clientX)
+      const dy = Math.abs(e.clientY-prev.clientY)
+      if (Math.max(dx,dy) < 9) return
+      if (dx <= dy*1.25) {gesture = 'scroll';return}
+      manipulate()
+    }
     if (contacts.size === 2) {
       const before = distance()
       contacts.set(e.pointerId,e)
@@ -320,7 +335,7 @@ function mount(figure) {
     } else {
       const rate = Math.PI*1.35/canvas.clientWidth
       yaw -= (e.clientX-prev.clientX)*rate
-      pitch = clamp(pitch+(e.clientY-prev.clientY)*rate,-1.5,1.5)
+      if (!starting) pitch = clamp(pitch+(e.clientY-prev.clientY)*rate,-1.5,1.5)
       contacts.set(e.pointerId,e)
     }
     paint()

@@ -17,9 +17,9 @@
 <link rel="icon" type="image/png" sizes="32x32" href="./nova-32.png?v=14">
 <link rel="icon" type="image/png" sizes="48x48" href="./nova-48.png?v=14">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-<link rel="stylesheet" href="sky.css?v=15">
-<script defer src="sky.js?v=14"></script>
-<script defer src="lumi.js?v=15"></script></head>
+<link rel="stylesheet" href="sky.css?v=16">
+<script defer src="sky.js?v=16"></script>
+<script defer src="lumi.js?v=16"></script></head>
 <body><div class="dots" aria-hidden="true"></div>
 <header>
 <a href="#inicio" class="brand">N.O.V.A.</a>
@@ -58,7 +58,7 @@
   </div>
   <figcaption>
     <div class="controls" hidden>
-      <span class="hint"><span lang="pt-BR">Arraste para girar</span><span lang="en">Drag to rotate</span></span>
+      <span class="hint"><span class="drag-hint"><span lang="pt-BR">Arraste para girar</span><span lang="en">Drag to rotate</span></span><span class="swipe-hint"><span aria-hidden="true">↔ </span><span lang="pt-BR">Deslize para girar</span><span lang="en">Swipe to rotate</span></span></span>
       <button type="button" data-action="spin" title="Pausar rotação" data-en="Pause rotation" data-pt="Pausar rotação" aria-label="Pausar rotação"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14M16 5v14"/><path class="play" d="M7 4l12 8-12 8Z"/></svg></button><button type="button" data-action="out" title="Afastar" data-en="Zoom out" data-pt="Afastar" aria-label="Afastar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" data-action="in" title="Aproximar" data-en="Zoom in" data-pt="Aproximar" aria-label="Aproximar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button><button type="button" data-action="reset" title="Restaurar vista" data-en="Reset view" data-pt="Restaurar vista" aria-label="Restaurar vista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button>
     </div>
     <span hidden id="original-help"><span lang="pt-BR">Use as setas para girar, + e − para o zoom e a barra de espaço para pausar ou retomar a rotação.</span><span lang="en">Use the arrow keys to rotate, + and − to zoom, and the space bar to pause or resume rotation.</span></span>
@@ -108,7 +108,7 @@
   </div>
   <figcaption>
     <div class="controls" hidden>
-      <span class="hint"><span lang="pt-BR">Arraste para girar</span><span lang="en">Drag to rotate</span></span>
+      <span class="hint"><span class="drag-hint"><span lang="pt-BR">Arraste para girar</span><span lang="en">Drag to rotate</span></span><span class="swipe-hint"><span aria-hidden="true">↔ </span><span lang="pt-BR">Deslize para girar</span><span lang="en">Swipe to rotate</span></span></span>
       <button type="button" data-action="spin" title="Pausar rotação" data-en="Pause rotation" data-pt="Pausar rotação" aria-label="Pausar rotação"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14M16 5v14"/><path class="play" d="M7 4l12 8-12 8Z"/></svg></button><button type="button" data-action="out" title="Afastar" data-en="Zoom out" data-pt="Afastar" aria-label="Afastar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" data-action="in" title="Aproximar" data-en="Zoom in" data-pt="Aproximar" aria-label="Aproximar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button><button type="button" data-action="reset" title="Restaurar vista" data-en="Reset view" data-pt="Restaurar vista" aria-label="Restaurar vista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button>
     </div>
     <span hidden id="support-help"><span lang="pt-BR">Use as setas para girar, + e − para o zoom e a barra de espaço para pausar ou retomar a rotação.</span><span lang="en">Use the arrow keys to rotate, + and − to zoom, and the space bar to pause or resume rotation.</span></span>
@@ -177,6 +177,10 @@
 </div>
 </div>
 <a class="cue" href="#proposito"><span lang="pt-BR">Role para baixo</span><span lang="en">Scroll</span><i aria-hidden="true"></i></a>
+<button id="read-on" type="button" hidden>
+  <span lang="pt-BR">Continue lendo</span><span lang="en">Keep reading</span>
+  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m4 4 6 6 6-6M4 10l6 6 6-6"/></svg>
+</button>
 <dialog id="terms" aria-labelledby="terms-title">
 <form method="dialog"><button autofocus class="close-terms"><span lang="pt-BR">Fechar</span><span lang="en">Close</span> ×</button></form>
 <h2 id="terms-title"><span lang="pt-BR">Termos de apoio</span><span lang="en">Support terms</span></h2>
