@@ -43,7 +43,8 @@
 <div class="screen" tabindex="-1" aria-labelledby="heading-proposito">
 <section class="showcase" id="proposito">
 <div class="intro"><small><span lang="pt-BR">01 / Propósito</span><span lang="en">01 / Purpose</span></small>
-<h2 id="heading-proposito"><span lang="pt-BR">O que vale a pena lembrar?</span><span lang="en">What’s worth remembering?</span></h2>
+<h2 id="heading-proposito"><span lang="pt-BR">O que é o N.O.V.A.?</span><span lang="en">What is N.O.V.A.?</span></h2>
+<p><span lang="pt-BR">O N.O.V.A. é meu projeto independente de robótica e inteligência artificial. Minha meta é construir um robô autônomo chamado L.U.M.I.</span><span lang="en">N.O.V.A. is my independent robotics and AI project. My goal is to build an autonomous robot called L.U.M.I.</span></p>
 </div>
 <figure class="lumi" data-file="LUMI-Original.glb" data-yaw="0.61" data-pitch="0.26">
   <div class="model-id" id="original-label">L.U.M.I. <span>/</span> Original</div>
@@ -68,12 +69,13 @@
   </figcaption>
 </figure>
 <div class="purpose-body">
-<p><span lang="pt-BR">O L.U.M.I. é o robô que estou construindo no N.O.V.A. Um dos primeiros desafios foi fazer com que ele percebesse uma mudança sem registrar a mesma coisa várias vezes.</span><span lang="en">I’m building a robot called L.U.M.I. as part of N.O.V.A. One of my first challenges was getting it to notice a change without recording the same thing over and over.</span></p>
-<p><span lang="pt-BR">Num teste de dois minutos, o sistema de visão detectou quatro mudanças no ambiente e descartou duas por repetição. As outras duas ficaram na memória, uma como registro principal e a outra como complemento.</span><span lang="en">In a two-minute test, the vision system detected four changes in the environment and discarded two as duplicates. It saved one as the main record and the other as additional detail.</span></p>
-<p><span lang="pt-BR">Consegui recuperar essas informações em duas consultas separadas. O próximo passo é testar se o L.U.M.I. consegue usar o que guardou para interpretar uma nova situação ou responder a uma pergunta sobre o que aconteceu.</span><span lang="en">I retrieved that information in two separate queries. Next, I want to test whether L.U.M.I. can use what it saved to make sense of a new situation or answer a question about what happened.</span></p>
-<p><span lang="pt-BR">Também quero entender como programar a curiosidade sem tentar reproduzir a consciência humana. Quando faltam informações, como o robô decide o que observar mais de perto?</span><span lang="en">I’m also interested in how to program curiosity without trying to recreate human consciousness. When the robot needs more information, how can it decide what deserves a closer look?</span></p>
-<p><span lang="pt-BR">Minha meta é construir um robô autônomo. Por isso, estou testando o que dá para fazer com a inteligência artificial rodando no próprio L.U.M.I., sem depender da nuvem.</span><span lang="en">My goal is to build an autonomous robot. I’m testing how much I can do by running the AI directly on L.U.M.I. without relying on the cloud.</span></p>
+<p><span lang="pt-BR">Quero poder perguntar ao L.U.M.I. “O que mudou aqui desde ontem?” e ouvir uma resposta baseada no que ele viu.</span><span lang="en">I want to ask L.U.M.I., “What’s changed here since yesterday?” and hear an answer based on what it saw.</span></p>
+<p><span lang="pt-BR">Para responder, o robô vai precisar comparar o que vê agora com o que guardou na memória e explicar a diferença em voz alta. Quero que ele faça isso por conta própria, sem depender da nuvem.</span><span lang="en">To answer, the robot will need to compare what it sees now with what it remembers and describe the difference out loud. I want it to do that on its own, without relying on the cloud.</span></p>
+<h3><span lang="pt-BR">O que já testei</span><span lang="en">What I’ve tested so far</span></h3>
+<p><span lang="pt-BR">Comecei pela visão e pela memória. Num teste de dois minutos, o sistema detectou quatro mudanças no ambiente e descartou duas por repetição. Das duas que ficaram na memória, uma serviu de registro principal e a outra de complemento.</span><span lang="en">I started with vision and memory. In a two-minute test, the system detected four changes in the environment and discarded two as duplicates. It saved one of the remaining changes as the main record and linked the other to it.</span></p>
+<p><span lang="pt-BR">Recuperei essas informações em duas consultas separadas. Agora quero testar se o L.U.M.I. consegue usar esse registro para responder a uma pergunta durante uma conversa.</span><span lang="en">I retrieved that information in two separate queries. Next, I want to see whether L.U.M.I. can use that record to answer a question in conversation.</span></p>
 <h3><span lang="pt-BR">O que guia meus testes</span><span lang="en">What guides my tests</span></h3>
+<p><span lang="pt-BR">Quando faltam informações, quero que o próprio L.U.M.I. decida o que observar mais de perto. É assim que pretendo estudar a curiosidade em um robô sem tentar reproduzir a consciência humana.</span><span lang="en">When L.U.M.I. needs more information, I want it to decide what to look at more closely. That’s how I plan to explore curiosity in a robot without trying to recreate human consciousness.</span></p>
 <article><small><span lang="pt-BR">01 / Percepção</span><span lang="en">01 / Perception</span></small>
 <p><span lang="pt-BR">Uma oscilação na imagem pode parecer uma mudança no ambiente. Antes de guardar o registro, o robô precisa verificar se a mudança persiste.</span><span lang="en">A flicker in an image can look like a change in the surroundings. The robot needs to check whether the change lasts before saving it.</span></p></article>
 <article><small><span lang="pt-BR">02 / Memória</span><span lang="en">02 / Memory</span></small>
@@ -84,7 +86,7 @@
 <p><span lang="pt-BR">A ideia é que você possa retomar uma conversa com o L.U.M.I. sem precisar explicar tudo de novo.</span><span lang="en">I’d like you to be able to pick up a conversation with L.U.M.I. without having to explain everything all over again.</span></p></article>
 <article><small><span lang="pt-BR">05 / Responsabilidade</span><span lang="en">05 / Responsibility</span></small>
 <p><span lang="pt-BR">Cabe a mim supervisionar os testes, proteger a privacidade de quem participa e deixar claro o que o robô já consegue fazer e onde ainda erra.</span><span lang="en">I’m responsible for supervising the tests, protecting everyone’s privacy and being clear about what the robot can do and where it still makes mistakes.</span></p></article>
-<p><span lang="pt-BR">O N.O.V.A. é um projeto independente. Para acompanhar o desenvolvimento do L.U.M.I., siga <a href="https://www.instagram.com/projectnova.26?jplx=MXN6MHB0MGxpNzlodw==" target="_blank" rel="noopener noreferrer"><u>@projectnova.26</u></a> no Instagram.</span><span lang="en">N.O.V.A. is an independent project. You can follow L.U.M.I.’s progress on Instagram at <a href="https://www.instagram.com/projectnova.26?jplx=MXN6MHB0MGxpNzlodw==" target="_blank" rel="noopener noreferrer"><u>@projectnova.26</u></a>.</span></p>
+<p><span lang="pt-BR">Compartilho o que aprendo porque quero que mais gente se interesse por robótica e inteligência artificial. Você pode acompanhar o projeto pelo perfil <a href="https://www.instagram.com/projectnova.26?jplx=MXN6MHB0MGxpNzlodw==" target="_blank" rel="noopener noreferrer"><u>@projectnova.26</u></a> no Instagram.</span><span lang="en">I share what I learn to encourage others to try their hand at robotics and AI. Follow <a href="https://www.instagram.com/projectnova.26?jplx=MXN6MHB0MGxpNzlodw==" target="_blank" rel="noopener noreferrer"><u>@projectnova.26</u></a> on Instagram to see how the project is coming along.</span></p>
 </div></section>
 </div>
 <div class="screen" tabindex="-1" aria-labelledby="heading-apoie">
@@ -151,7 +153,7 @@
 <div class="screen" tabindex="-1" aria-labelledby="heading-contato">
 <section id="contato">
   <small><span lang="pt-BR">04 / Contato</span><span lang="en">04 / Contact</span></small>
-  <h2 id="heading-contato"><span lang="pt-BR">Entre em contato.</span><span lang="en">Get in touch.</span></h2>
+  <h2 id="heading-contato"><span lang="pt-BR">Entre em contato.</span><span lang="en">Contact us</span></h2>
   <dl class="contact-links">
     <dt><span lang="pt-BR">E-mail</span><span lang="en">Email</span></dt>
     <dd><a href="mailto:gabrielharuo8@gmail.com" class="email">gabrielharuo8@gmail.com</a></dd>
