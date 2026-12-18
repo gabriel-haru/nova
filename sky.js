@@ -222,6 +222,12 @@ addEventListener('keydown', e => {
   }
 })
 
+// Keep the photo's save menu and drag gestures off without blocking scrolling.
+const portrait = document.querySelector('#sobre .portrait')
+for (const type of ['contextmenu', 'dragstart']) {
+  portrait?.addEventListener(type, event => event.preventDefault())
+}
+
 const faces = ['(˶ᵔ ᵕ ᵔ˶)','(｡•̀ᴗ-)✧','(づ｡◕‿‿◕｡)づ','( • ᴗ • )','(⌐■_■)','( ^‿^ )ノ','( •̀ᴗ•́ )و']
 let faceIndex = 0
 setInterval(() => {

@@ -196,11 +196,16 @@ footer a{justify-self:end}
 .tiers p{margin:10px 0 14px}
 .tiers button{justify-self:start}
 .portrait{width:100%;align-self:center;position:relative}
+.portrait,.portrait img{
+  -webkit-touch-callout:none;
+  -webkit-user-select:none;user-select:none
+}
 .portrait::before{
   content:"";position:absolute;inset:0;
   background:radial-gradient(ellipse closest-side,#81c9d324,transparent)
 }
 .portrait img{
+  pointer-events:none;-webkit-user-drag:none;
   display:block;width:100%;height:auto;max-height:71vh;object-fit:contain;
   mask-image:linear-gradient(#000 72%,transparent 99%);
   -webkit-mask-image:linear-gradient(#000 72%,transparent 99%)
