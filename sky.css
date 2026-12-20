@@ -181,7 +181,7 @@ footer a{justify-self:end}
 #terms a{color:var(--blue);overflow-wrap:anywhere}
 @media(max-width:800px){.tiers{grid-template-columns:1fr}}
 
-/* The model stays in view while the reader moves through a long section. */
+/* Keep the video or the model beside the text on larger screens. */
 .showcase,#sobre{display:grid;align-content:center;align-items:start;min-width:0}
 .screen>.showcase{align-content:start;padding-block:clamp(28px,5vh,72px)}
 .showcase .intro h2,#sobre h2{margin:16px 0 24px}
@@ -210,6 +210,26 @@ footer a{justify-self:end}
   mask-image:linear-gradient(#000 72%,transparent 99%);
   -webkit-mask-image:linear-gradient(#000 72%,transparent 99%)
 }
+.project-video{
+  width:min(100%,max(356px,110vh));min-width:0;justify-self:center;
+  margin:0;color:var(--blue);font:12px/1.5 monospace;text-shadow:none
+}
+.video-screen{
+  width:100%;aspect-ratio:16/9;min-height:200px;position:relative;
+  background:radial-gradient(ellipse at center,#1c2b31,#101619);
+  outline:1px solid #a3ccd34d;outline-offset:2px
+}
+.video-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-screen iframe:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.project-video figcaption{
+  display:flex;align-items:center;justify-content:space-between;
+  letter-spacing:.1em;margin-top:6px
+}
+.project-video a{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;
+  letter-spacing:.04em
+}
+.project-video a [aria-hidden]{font:18px/1 Arial,sans-serif}
 .lumi{
   margin:0;min-width:0;justify-self:center;width:min(100%,584px,56vh);
   color:var(--blue);font:12px/1.5 monospace;text-shadow:none
@@ -261,7 +281,7 @@ footer a{justify-self:end}
 @media(min-width:901px){
   .showcase,#sobre{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:5vw}
   .showcase .intro,.purpose-body,.support-body{grid-column:1}
-  .lumi{grid-row:1/3;grid-column:2;position:sticky;top:clamp(22px,5vh,72px)}
+  .lumi,.project-video{grid-row:1/3;grid-column:2;position:sticky;top:clamp(22px,5vh,72px)}
   .showcase .intro h2,#sobre h2{font-size:clamp(40px,4.45vw,76px)}
   #sobre .intro,.bio{grid-column:2}
   #sobre .intro{align-self:end}
@@ -271,6 +291,7 @@ footer a{justify-self:end}
   /* Keep space to scroll beside the model and show the first lines of text. */
   .screen>.showcase{padding-block:clamp(14px,2.4svh,24px) 30px}
   .showcase .intro h2,#apoie .intro h2{font-size:clamp(29px,8.1vw,40px);margin:8px 0 16px}
+  .project-video{width:min(100%,600px);margin-block:6px 12px}
   .lumi{margin:0 auto 18px;width:min(100%,440px)}
   .model-id{text-align:center;margin-bottom:8px}
   .aperture{margin-inline:auto;width:min(62vw,clamp(154px,30svh,340px))}
@@ -315,6 +336,12 @@ footer a{justify-self:end}
   .lumi{width:min(360px,100%);position:relative;top:auto}
 }
 @media(prefers-reduced-motion:no-preference){
+  .ready .video-screen{animation:open-video .68s cubic-bezier(.5,0,.2,1)}
+  @keyframes open-video{
+    0%{clip-path:inset(49% 49%)}
+    45%{clip-path:inset(49% -4px)}
+    100%{clip-path:inset(-4px)}
+  }
   .ready .lumi:not(.open){opacity:0}
   .lumi.open .window{animation:reveal 1.5s cubic-bezier(.5,.5,0,1) both}
   .lumi.open .studio{animation:light .42s .74s ease-out both}

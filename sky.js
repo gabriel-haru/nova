@@ -54,6 +54,35 @@ screens.forEach((panel,i)=>{
 })
 compact.addEventListener('change',refreshCue)
 
+// Load YouTube only when the viewer is in sight. A new visit starts from the beginning.
+const videoScreen = document.querySelector('#proposito .video-screen')
+const videoPanel = videoScreen.closest('.screen')
+let videoInView = false
+let videoFrame = null
+function syncVideo() {
+  if (videoPanel.hidden) {
+    videoFrame?.remove()
+    videoFrame = null
+    videoInView = false
+    return
+  }
+  const en = root.lang === 'en'
+  if (!videoFrame && videoInView && !document.hidden) {
+    const template = videoScreen.querySelector('template')
+    videoFrame = template.content.firstElementChild.cloneNode(true)
+    videoFrame.src += en ? '&hl=en' : '&hl=pt-BR'
+    videoScreen.append(videoFrame)
+  }
+  if (videoFrame) videoFrame.title = en ? 'N.O.V.A. project video on YouTube' : 'Vídeo do projeto N.O.V.A. no YouTube'
+}
+const videoObserver = new IntersectionObserver(entries=>{
+  const entry = entries[entries.length-1]
+  videoInView = entry.isIntersecting && entry.intersectionRatio >= .51
+  syncVideo()
+}, {threshold:.51})
+videoObserver.observe(videoScreen)
+document.addEventListener('visibilitychange',syncVideo)
+
 function displayPage() {
   screens.forEach((screen, i) => {
     screen.hidden = i !== active
@@ -62,6 +91,7 @@ function displayPage() {
   })
   if (active < screens.length - 1) cue.href = links[active + 1].hash
   refreshCue()
+  syncVideo()
 }
 root.classList.add('ready')
 displayPage()
